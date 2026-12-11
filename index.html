@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KyivLot</title>
+<meta name="claude:search" content="KyivLot is a dark shop-window site styled like an auction drop: numbered lots with yellow price tags, crossed-out old prices and discount badges, a scrolling ticker of lots and a trust band about delivery and prepayment. Visitors filter and sort the catalog, open a lot to see its photos, description and specs, and order through Telegram. Has a used-items section and contacts.">
+<link rel="icon" href="logo-tag.png" type="image/png">
+<meta name="description" content="KyivLot: нові окуляри, годинники, сумки та техніка за низькою ціною. Замовлення через Telegram, доставка Новою поштою.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@900&family=Unbounded:wght@600;800;900&family=Onest:wght@400;500;700;800&display=swap">
+<style>
+/* IDEA a late-night lot drop: every item is a numbered lot with a yellow paper price tag; trust first, prices loud
+   COLOUR near-black #0b0b0a ground, bone #f2efe8 ink, tag yellow #ffd400 (from the logo) as the only accent; product photos on light grey like a studio
+   TYPE Unbounded 800-900 for headlines and prices, Onest for text (both Cyrillic)
+   LAYOUT header / hero: headline + trust grid left, featured lot right / yellow ticker / catalog grid / how to order / used / contacts */
+:root{color-scheme:dark;--bg:#0b0b0a;--bg2:#141412;--ink:#f2efe8;--mute:#9a968d;--line:#2a2926;--y:#ffd400;--yi:#0b0b0a;--ph:#ecebe8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--y);outline-offset:2px}
+img{display:block;max-width:100%}
+.w{max-width:1320px;margin:0 auto;padding-inline:max(4vw,16px)}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.02em;margin:0}
+/* header */
+header{position:sticky;top:0;z-index:10;background:#0b0b0ae6;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:900 21px/1 Montserrat,Unbounded,sans-serif;letter-spacing:.07em;color:#f5f4f0}
+.logo{perspective:300px}
+.logo img{height:50px;width:auto;transform-origin:50% 12%;transition:transform .25s ease-out;filter:drop-shadow(0 4px 8px #0008);will-change:transform}
+.logo b{font-weight:900}
+.logo span{background-image:linear-gradient(110deg,#0000 40%,#fffc 50%,#0000 60%),repeating-linear-gradient(0deg,#ffffff30 0 1px,#0000 1px 3px),linear-gradient(100deg,#7a5a14,#f6dc7e 22%,#c8922a 42%,#fff0a8 56%,#a97a22 74%,#e6c25e),linear-gradient(#f5f4f0,#f5f4f0);background-size:250% 100%,0% 100%,0% 100%,100% 100%;background-position:160% 0,0 0,0 0,0 0;background-repeat:no-repeat;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;transition:background-size .7s cubic-bezier(.6,0,.2,1),filter .4s}
+.logo:hover span,.logo:focus-visible span{background-size:250% 100%,100% 100%,100% 100%,100% 100%;filter:drop-shadow(0 0 8px #ffcf4d40);animation:shine 1.2s .5s ease-out both}
+@keyframes shine{from{background-position:160% 0,0 0,0 0,0 0}to{background-position:-70% 0,0 0,0 0,0 0}}
+.hd nav{display:flex;gap:4px;margin-left:auto}
+.hd nav a{text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:8px;color:#d9d5cc}
+.hd nav a:hover{background:var(--bg2)}
+.lg{border:1px solid var(--line);background:none;border-radius:8px;height:40px;padding:0 12px;font-weight:700;font-size:14px}
+.tgb{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:8px;background:var(--y);color:var(--yi);text-decoration:none;font-weight:800;font-size:14px}
+.tgb svg,.btn svg{width:18px;height:18px;flex:none}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);padding-block:clamp(28px,5vw,64px) clamp(28px,4vw,48px);align-items:center}
+.kick{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--y);margin-bottom:18px}
+.kick svg{width:20px;height:20px}
+.hero h1{font-size:clamp(36px,5.6vw,76px);font-weight:900}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero .lead{font-size:clamp(16px,1.4vw,19px);color:#cfcabf;max-width:34em;margin:18px 0 26px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 22px;border-radius:10px;font-weight:800;font-size:16px;text-decoration:none;border:1.5px solid var(--ink);background:none;transition:transform .15s,box-shadow .15s}
+.btn.y{background:var(--y);border-color:var(--y);color:var(--yi)}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.y:hover{box-shadow:4px 4px 0 #fff}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.trust div{background:var(--bg);padding:16px 18px;display:grid;grid-template-columns:28px 1fr;gap:4px 12px;align-items:start}
+.trust svg{width:26px;height:26px;color:var(--y);grid-row:span 2}
+.trust b{font-size:15px;line-height:1.3}
+.trust span{font-size:13.5px;color:var(--mute);line-height:1.4}
+/* featured lot */
+.feat{position:relative;text-decoration:none;display:block;border-radius:14px;overflow:hidden;background:var(--ph);aspect-ratio:4/5;cursor:pointer;border:0;padding:0;width:100%}
+.feat img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.feat:hover img{transform:scale(1.03)}
+.feat .ftop{position:absolute;inset:14px 14px auto;display:flex;justify-content:space-between;align-items:flex-start}
+.chipd{background:var(--yi);color:var(--ink);font-weight:800;font-size:12px;padding:6px 10px;border-radius:6px}
+.feat .ptag{position:absolute;right:18px;bottom:18px}
+.dayx{position:absolute;right:22px;bottom:96px;background:#e23b2e;color:#fff;font:800 13px/1 Unbounded,sans-serif;padding:7px 10px;border-radius:6px;transform:rotate(-4deg)}
+#cd{font-variant-numeric:tabular-nums}
+.note.day{border-color:#e23b2e;color:#ffb4ad}
+.soc{display:flex;gap:4px}
+.soc a{width:40px;height:40px;display:grid;place-items:center;border-radius:8px;color:#d9d5cc}
+.soc a:hover{background:var(--bg2);color:var(--y)}
+.soc svg{width:20px;height:20px}
+.feat-cap{position:absolute;left:0;right:0;bottom:0;padding:60px 18px 18px;background:linear-gradient(#0000,#000c);color:#fff;text-align:left}
+.feat-cap small{display:block;font-weight:700;font-size:12px;opacity:.8}
+.feat-cap b{font:800 clamp(18px,2vw,24px)/1.15 Unbounded,sans-serif;display:block;max-width:60%}
+/* price tag (paper tag with hole) */
+.ptag{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;background:var(--y);color:var(--yi);padding:8px 14px 9px 26px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);transform:rotate(-4deg);filter:drop-shadow(0 6px 10px #0006)}
+.ptag::before{content:"";position:absolute;left:10px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--yi)}
+.ptag s{font-size:12px;font-weight:700;opacity:.65}
+.ptag b{font:900 22px/1 Unbounded,sans-serif;white-space:nowrap}
+.feat .ptag b{font-size:clamp(24px,2.6vw,34px)}
+/* ticker */
+.tick{background:var(--y);color:var(--yi);overflow:hidden;border-block:1px solid #000;white-space:nowrap}
+.tick div{display:inline-flex;gap:0;animation:tk 60s linear infinite;padding-block:12px}
+.tick span{font:800 14px/1 Unbounded,sans-serif;padding-inline:18px;display:inline-flex;align-items:center;gap:18px}
+.tick span::after{content:"";width:8px;height:8px;background:var(--yi);transform:rotate(45deg)}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* sections */
+section{padding-block:clamp(40px,6vw,80px)}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:22px}
+.sh h2{font-size:clamp(30px,4vw,52px)}
+.sh p{margin:6px 0 0;color:var(--mute)}
+.bar{position:sticky;top:68px;z-index:5;background:#0b0b0af0;backdrop-filter:blur(8px);display:flex;gap:10px;align-items:center;padding-block:10px;margin-bottom:18px;flex-wrap:wrap}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 420px}
+.chips::-webkit-scrollbar{display:none}
+@media(min-width:900px){.chips{flex-wrap:wrap}}
+.chip{flex:none;height:40px;padding:0 15px;border-radius:99px;border:1px solid var(--line);background:none;font-weight:700;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip i{font-style:normal;opacity:.55;margin-left:5px;font-weight:600}
+.ctl{display:flex;gap:8px;flex:0 1 auto}
+.ctl input,.ctl select{height:40px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);padding:0 12px;font-size:16px}
+.ctl input{width:170px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:clamp(12px,1.6vw,22px)}
+.card{position:relative;text-align:left;background:none;border:0;padding:0;display:flex;flex-direction:column;gap:12px;color:inherit}
+.card .ph{position:relative;aspect-ratio:4/5;background:var(--ph);border-radius:12px;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover .ph{transform:translate(-3px,-3px);box-shadow:0 0 0 2px var(--y),6px 6px 0 var(--y)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.card img+img{opacity:0}
+.card:hover img+img{opacity:1}
+.card .no{position:absolute;left:10px;top:10px;z-index:2}
+.card .off{position:absolute;right:10px;top:10px;z-index:2}
+.off{background:var(--y);color:var(--yi);font:800 13px/1 Unbounded,sans-serif;padding:7px 8px;border-radius:6px}
+.lotn{background:var(--yi);color:var(--ink);font-weight:800;font-size:12px;padding:6px 9px;border-radius:6px;letter-spacing:.02em}
+.card .meta small{display:block;font-weight:800;font-size:12px;color:var(--mute);letter-spacing:.04em}
+.card .meta h3{font:700 16px/1.3 Onest,sans-serif;letter-spacing:0;margin:3px 0 8px}
+.pr{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.pr b{font:900 22px/1 Unbounded,sans-serif;color:var(--y)}
+.pr s{color:var(--mute);font-size:14px}
+.pm{font-size:12.5px;color:#d9c98a;margin-top:6px}
+.sold .ph img{filter:grayscale(1) brightness(.75)}
+.stamp{position:absolute;inset:0;display:grid;place-items:center;z-index:3}
+.stamp span{font:900 clamp(18px,2.2vw,26px)/1 Unbounded,sans-serif;color:#e23b2e;border:4px solid #e23b2e;padding:8px 14px;border-radius:8px;transform:rotate(-12deg);background:#ffffffd9;display:flex;gap:8px;align-items:center}
+.stamp svg{width:24px;height:24px}
+.empty{color:var(--mute);padding:30px 0}
+/* how */
+.how{background:var(--bg2);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.step{border:1px solid var(--line);border-radius:14px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:10px}
+.step svg{width:34px;height:34px;color:var(--y)}
+.step h3{font-size:19px}
+.step p{margin:0;color:#cfcabf;font-size:15px}
+.alt{margin-top:18px;color:var(--mute);font-size:14px}
+/* contacts */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:start}
+.ct h2{font-size:clamp(30px,4vw,52px);margin-bottom:14px}
+.ct p{color:#cfcabf;margin:0 0 22px}
+.rows a{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 4px;border-top:1px solid var(--line);text-decoration:none;font-weight:700;font-size:17px}
+.rows a:last-child{border-bottom:1px solid var(--line)}
+.rows a span{color:var(--mute);font-weight:500;font-size:15px}
+.rows a:hover{color:var(--y)}
+footer{border-top:1px solid var(--line);padding-block:26px;color:var(--mute);font-size:13.5px}
+footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+/* modal */
+dialog{border:0;padding:0;background:transparent;color:var(--ink);width:min(1040px,100vw);max-width:100vw;max-height:100dvh}
+dialog::backdrop{background:#000c;backdrop-filter:blur(4px)}
+.md{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);overflow:hidden;max-height:92dvh}
+.gal{position:relative;background:var(--ph)}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.sl::-webkit-scrollbar{display:none}
+.sl img{flex:none;width:100%;height:100%;max-height:92dvh;aspect-ratio:4/5;object-fit:contain;scroll-snap-align:center}
+.gb{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#0b0b0acc;font-size:20px;color:#fff}
+.gb.p{left:10px}.gb.n{right:10px}
+.dots{position:absolute;bottom:12px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:#0003}.dots i.on{background:var(--yi)}
+.inf{padding:28px;overflow-y:auto;display:flex;flex-direction:column;gap:14px}
+.inf .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.inf h2{font-size:clamp(22px,2.4vw,30px)}
+.inf small{font-weight:800;font-size:12px;color:var(--mute);letter-spacing:.04em}
+.big{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big b{font:900 40px/1 Unbounded,sans-serif;color:var(--y)}
+.big s{color:var(--mute);font-size:18px}
+.sv{color:var(--mute);font-size:14px;margin-top:-6px}
+.note{border:1px dashed #ffd40080;border-radius:10px;padding:10px 14px;font-size:14px;color:#e8dca8}
+.inf p{margin:0;color:#d6d1c6}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 0;border-top:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500;width:42%;padding-right:10px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .btn.y{flex:1 1 100%}
+.dl{font-size:13px;color:var(--mute)}
+.x{position:absolute;top:10px;right:10px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:#0b0b0acc;color:#fff;font-size:24px;line-height:1}
+@media(max-width:900px){
+ .hero{grid-template-columns:1fr}
+ .feat{aspect-ratio:5/4;order:-1}
+ .hd nav,header .soc{display:none}
+ .lg{margin-left:auto}
+ .steps,.ct{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .trust{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card .meta h3{font-size:14px}
+ .pr b{font-size:17px}
+ .off{font-size:11px;padding:5px 6px}
+ .ctl{flex:1 1 100%}.ctl input{flex:1;width:auto}
+ .bar{top:68px}
+ .md{grid-template-columns:1fr;border-radius:16px 16px 0 0;max-height:100dvh}
+ dialog{margin:auto 0 0}
+ .sl img{max-height:56dvh}
+ .inf{padding:20px 16px}
+ .tgb span{display:none}
+ .feat .ptag b{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="w hd">
+  <a class="logo" href="#top" aria-label="KyivLot"><img src="logo-tag.png" alt="" id="lgImg"><span>KYIV<b>LOT</b></span></a>
+  <nav><a href="#catalog" data-t="navCat">Каталог</a><a href="#how" data-t="navOrder">Як замовити</a><a href="#used" data-t="navUsed">Б/у</a><a href="#contacts" data-t="navContact">Контакти</a></nav>
+  <div class="soc" id="soc"></div>
+  <button class="lg" id="lgB">RU</button>
+  <a class="tgb" id="tgTop" target="_blank" rel="noopener"></a>
+</div></header>
+<main id="top">
+<div class="w hero">
+  <div>
+    <div class="kick" id="kick"></div>
+    <h1 id="h1"></h1>
+    <p class="lead" id="lead"></p>
+    <div class="cta"><a class="btn y" href="#catalog" id="ctaCat"></a><a class="btn" id="ctaTg" target="_blank" rel="noopener"></a></div>
+    <div class="trust" id="trust"></div>
+  </div>
+  <button class="feat" id="feat"></button>
+</div>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+<section id="catalog"><div class="w">
+  <div class="sh"><div><h2 id="catH"></h2><p id="catP"></p></div></div>
+  <div class="bar"><div class="chips" id="chips"></div><div class="ctl"><input id="q" type="search" autocomplete="off"><select id="sort"></select></div></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+<section class="how" id="how"><div class="w">
+  <div class="sh"><h2 id="howH"></h2></div>
+  <div class="steps" id="steps"></div>
+  <p class="alt" id="alt"></p>
+</div></section>
+<section id="used"><div class="w">
+  <div class="sh"><div><h2 id="usedH"></h2><p id="usedP"></p></div></div>
+  <div class="grid" id="ugrid"></div>
+</div></section>
+<section id="contacts"><div class="w ct">
+  <div><h2 id="ctH"></h2><p id="ctP"></p><a class="btn y" id="ctTg" target="_blank" rel="noopener"></a></div>
+  <div class="rows" id="rows"></div>
+</div></section>
+</main>
+<footer><div class="w"><span>© KyivLot</span><div class="soc" id="soc2"></div><span id="foot"></span></div></footer>
+<dialog id="dlg"><div class="md" id="mdb"></div></dialog>
+
+<script src="lots.js"></script>
+<script>
+{
+const T = {
+  uk:{navOrder:"Як замовити",oTitle:"Як замовити",o1h:"Напишіть у Telegram",o1:"Надішліть номер лоту або назву товару в особисті повідомлення. Підтвердимо наявність і відповімо на питання.",o2h:"Без передоплати",o2:"Нічого не потрібно сплачувати заздалегідь: оплата при отриманні на Новій пошті після огляду.",o3h:"Отримання",o3:"Відправка Новою поштою накладеним платежем: решта суми сплачується при отриманні. Або самовивіз у Києві: Поділ, Оболонь.",oAlt:"Також товари можна придбати через Shafa, OLX або Monobazar за посиланням у картці товару.",from1:"від",save:"Економія",specsT:"Характеристики",upTo:"знижки до",saleH:"Розпродаж",saleTxt:"Знижки до −{n}% на окуляри, годинники, сумки, взуття та техніку. Кількість обмежена.",pairs:"Від 2 пар: додаткова знижка",pairsLong:"При покупці двох і більше пар діє додаткова знижка. Уточнюйте в Telegram.",bulk:"Опт: знижки",bulkLong:"При оптовій покупці діють знижки. Умови уточнюйте в Telegram.",navCat:"Каталог",navContact:"Контакти",h1:"Стильні речі з доставкою по Україні",lead:"Нові товари за низькою ціною. Замовлення через Telegram, відправка Новою поштою по всій Україні або самовивіз у Києві.",sample:"Поки що тут приклади товарів: справжні фото й ціни з'являться найближчим часом.",cTitle:"Питання щодо товару?",cText:"Напишіть нам у Telegram: підтвердимо наявність, відповімо на питання й оформимо замовлення.",foot:"Сайт-вітрина: оплата та доставка через продавця, Shafa, OLX або Monobazar.",all:"Усе",search:"Пошук",new:"Нове",used:"Б/у",navUsed:"Б/у",uTitle:"Б/у товари",uText:"Окремий розділ товарів, що були у використанні. Стан кожного товару вказано в описі.",uEmpty:"Розділ поки порожній. Товари з'являться найближчим часом.",sold:"Продано",call:"Дзвінок",empty:"Нічого не знайдено. Змініть запит.",items:"товарів",cats:"категорії",from:"ціни від",sNew:"Рекомендовані",sAsc:"Дешевші",sDesc:"Дорожчі",shafaP:"Профіль на Shafa",olxP:"Профіль на OLX",monoP:"Магазин на Monobazar",chan:"Канал",chanP:"Telegram-канал",lot:"Лот",dTitle:"Отримання та доставка",dMeet:"Самовивіз у Києві: Поділ, Оболонь.",dNp:"Новою поштою накладеним платежем, без передоплати."},
+  ru:{navOrder:"Как заказать",oTitle:"Как заказать",o1h:"Напишите в Telegram",o1:"Отправьте номер лота или название товара в личные сообщения. Подтвердим наличие и ответим на вопросы.",o2h:"Без предоплаты",o2:"Ничего не нужно оплачивать заранее: оплата при получении на Новой почте после осмотра.",o3h:"Получение",o3:"Отправка Новой почтой наложенным платежом: остаток суммы оплачивается при получении. Или самовывоз в Киеве: Подол, Оболонь.",oAlt:"Также товары можно купить через Shafa, OLX или Monobazar по ссылке в карточке товара.",from1:"от",save:"Экономия",specsT:"Характеристики",upTo:"скидки до",saleH:"Распродажа",saleTxt:"Скидки до −{n}% на очки, часы, сумки, обувь и технику. Количество ограничено.",pairs:"От 2 пар: дополнительная скидка",pairsLong:"При покупке двух и более пар действует дополнительная скидка. Уточняйте в Telegram.",bulk:"Опт: скидки",bulkLong:"При оптовой покупке действуют скидки. Условия уточняйте в Telegram.",navCat:"Каталог",navContact:"Контакты",h1:"Стильные вещи с доставкой по Украине",lead:"Новые товары по низкой цене. Заказ через Telegram, отправка Новой почтой по всей Украине или самовывоз в Киеве.",sample:"Пока здесь примеры товаров: настоящие фото и цены появятся в ближайшее время.",cTitle:"Вопрос по товару?",cText:"Напишите нам в Telegram: подтвердим наличие, ответим на вопросы и оформим заказ.",foot:"Сайт-витрина: оплата и доставка через продавца, Shafa, OLX или Monobazar.",all:"Всё",search:"Поиск",new:"Новое",used:"Б/у",navUsed:"Б/у",uTitle:"Б/у товары",uText:"Отдельный раздел товаров, бывших в использовании. Состояние каждого товара указано в описании.",uEmpty:"Раздел пока пуст. Товары появятся в ближайшее время.",sold:"Продано",call:"Звонок",empty:"Ничего не найдено. Измените запрос.",items:"товаров",cats:"категории",from:"цены от",sNew:"Рекомендуемые",sAsc:"Дешевле",sDesc:"Дороже",shafaP:"Профиль на Shafa",olxP:"Профиль на OLX",monoP:"Магазин на Monobazar",chan:"Канал",chanP:"Telegram-канал",lot:"Лот",dTitle:"Получение и доставка",dMeet:"Самовывоз в Киеве: Подол, Оболонь.",dNp:"Новой почтой наложенным платежом, без предоплаты."}
+};
+
+
+const T2 = {
+  uk:{kick:"Лоти тижня · ціни нижчі за ринок",h1:"Брендові речі за <em>ціною лоту</em>",lead:"Нові окуляри, годинники, сумки та взуття зі знижками до −{n}%. Замовлення в Telegram, відправка Новою поштою по всій Україні.",ctaCat:"Дивитися лоти",ctaTg:"Написати в Telegram",
+   t1h:"Без передоплати",t1:"Оплата при отриманні, нічого не платите наперед.",t2h:"Огляд перед оплатою",t2:"Накладений платіж Новою поштою: спершу дивитесь, потім платите.",t3h:"Самовивіз у Києві",t3:"Поділ або Оболонь, за домовленістю.",t4h:"Живий продавець",t4:"Відповідаємо в Telegram, надсилаємо додаткові фото.",
+   featL:"Лот дня",dayLeft:"ще",dayExtra:"додатково сьогодні",dayNote:"Лот дня: додаткова знижка −{n}% до 00:00 за Києвом. Встигніть замовити сьогодні.",fbP:"Facebook",catH:"Каталог лотів",catP:"{n} лотів у продажу",howH:"Як замовити",ctH:"Є питання щодо лоту?",ctP:"Напишіть у Telegram: підтвердимо наявність, надішлемо додаткові фото та оформимо замовлення.",take:"Забрати за",lotS:"Лот",olxAd:"Оголошення на OLX",shafaAd:"Shafa",igP:"Instagram",olxShop:"Магазин на OLX",cond:"Стан",cNew:"Новий",cUsed:"Б/у",searchPh:"Пошук",tg:"Telegram"},
+  ru:{kick:"Лоты недели · цены ниже рынка",h1:"Брендовые вещи по <em>цене лота</em>",lead:"Новые очки, часы, сумки и обувь со скидками до −{n}%. Заказ в Telegram, отправка Новой почтой по всей Украине.",ctaCat:"Смотреть лоты",ctaTg:"Написать в Telegram",
+   t1h:"Без предоплаты",t1:"Оплата при получении, ничего не платите заранее.",t2h:"Осмотр перед оплатой",t2:"Наложенный платёж Новой почтой: сначала смотрите, потом платите.",t3h:"Самовывоз в Киеве",t3:"Подол или Оболонь, по договорённости.",t4h:"Живой продавец",t4:"Отвечаем в Telegram, присылаем дополнительные фото.",
+   featL:"Лот дня",dayLeft:"ещё",dayExtra:"дополнительно сегодня",dayNote:"Лот дня: дополнительная скидка −{n}% до 00:00 по Киеву. Успейте заказать сегодня.",fbP:"Facebook",catH:"Каталог лотов",catP:"{n} лотов в продаже",howH:"Как заказать",ctH:"Есть вопросы по лоту?",ctP:"Напишите в Telegram: подтвердим наличие, пришлём дополнительные фото и оформим заказ.",take:"Забрать за",lotS:"Лот",olxAd:"Объявление на OLX",shafaAd:"Shafa",igP:"Instagram",olxShop:"Магазин на OLX",cond:"Состояние",cNew:"Новый",cUsed:"Б/у",searchPh:"Поиск",tg:"Telegram"}
+};
+
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => Number(n).toLocaleString("uk-UA").replace(/[\s,]/g, " ") + " ₴";
+const pics = it => it.photo ? Array.from({length: it.n || 1}, (_, i) => `photos/${it.photo}-${i + 1}.jpg`) : (it.photos || []);
+const off = it => it.old && it.old > P(it) ? Math.round((1 - P(it) / it.old) * 100) : (isDay(it) ? DAY : 0);
+const txt = v => v && typeof v === "object" ? (v[lang] || v.uk) : (v || "");
+const tgLink = () => "https://t.me/" + SHOP.telegram;
+const telNum = () => SHOP.phone.replace(/[^+\d]/g, "");
+const I = {
+  tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.2 2.9 11.4c-1.2.5-1.2 1.2-.2 1.5l4.8 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.4l2.3-2.2 4.7 3.5c.9.5 1.5.2 1.7-.8l3.1-14.6c.3-1.3-.5-1.9-1.4-1.5zM9.4 14.2l9-5.7c.4-.3.8-.1.5.2l-7.7 7-.3 3.2z"/></svg>',
+  gavel:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 13-7.5 7.5a2.1 2.1 0 0 1-3-3L11 10"/><path d="m16 16 6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/></svg>',
+  pay:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>',
+  eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  chat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>',
+  ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
+  fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8h3V4h-3c-2.8 0-4.5 1.9-4.5 4.6V11H7v4h2.5v9h4v-9h3l.5-4h-3.5V8.8c0-.5.3-.8.5-.8z"/></svg>',
+  shafa:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6a2 2 0 1 1 2 2c-1 0-2 .7-2 1.6V10l9 6.5c.7.5.4 1.5-.5 1.5h-17c-.9 0-1.2-1-.5-1.5L12 10"/></svg>',
+  box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>'
+};
+
+let lang = "uk", cat = "all", sort = "new", q = "";
+try { lang = localStorage.getItem("kl-lang") || "uk"; } catch(e) {}
+const L = () => Object.assign({}, T[lang], T2[lang]);
+const NEW = ITEMS.filter(i => i.cond !== "used"), USED = ITEMS.filter(i => i.cond === "used");
+const live = NEW.filter(i => !i.sold);
+const maxOff = Math.max(0, ...live.map(off));
+// Лот дня: случайный непроданный лот, меняется каждый день в 00:00 по Киеву (у всех посетителей один и тот же)
+var DAY = SHOP.dayDeal ?? 10;
+const kyiv = o => new Intl.DateTimeFormat("en-CA", Object.assign({timeZone: "Europe/Kyiv"}, o)).format(new Date());
+const kyivDate = () => kyiv({year: "numeric", month: "2-digit", day: "2-digit"});
+function pickDay(){ let h = 2166136261; for (const c of "kl" + kyivDate()) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return live[(h >>> 0) % live.length]; }
+var dayKey = kyivDate(), featured = live.length ? pickDay() : null;
+function isDay(it){ return DAY > 0 && it === featured; }
+function P(it){ return isDay(it) ? Math.round(it.price * (100 - DAY) / 100) : it.price; }
+const strike = it => isDay(it) ? it.price : (it.old && it.old > it.price ? it.old : 0);
+function left(){ const [h, m, s] = kyiv({hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23"}).split(":").map(Number); const r = 86400 - (h * 3600 + m * 60 + s); return [r / 3600 | 0, (r % 3600) / 60 | 0, r % 60].map(n => String(n).padStart(2, "0")).join(":"); }
+
+const tag = it => `<span class="ptag">${strike(it) ? `<s>${money(strike(it))}</s>` : ""}<b>${it.from ? esc(L().from1) + " " : ""}${money(P(it))}</b></span>`;
+function card(it){
+  const t = L(), o = off(it), ps = pics(it), k = ITEMS.indexOf(it);
+  return `<button class="card${it.sold ? " sold" : ""}" data-k="${k}"><div class="ph">
+    <span class="lotn no">№ ${esc(it.id)}${isDay(it) ? ` · ${esc(t.featL)} −${DAY}%` : ""}</span>${o && !it.sold ? `<span class="off">−${o}%</span>` : ""}
+    ${ps[0] ? `<img src="${esc(ps[0])}" alt="${esc(it.brand + " " + it.name)}" loading="lazy">` : ""}${ps[1] ? `<img src="${esc(ps[1])}" alt="" loading="lazy">` : ""}
+    ${it.sold ? `<div class="stamp"><span>${I.gavel}${esc(t.sold)}</span></div>` : ""}</div>
+    <div class="meta"><small>${esc(String(it.brand).toUpperCase())}</small><h3>${esc(it.name)}</h3>
+    <div class="pr"><b>${it.from ? esc(t.from1) + " " : ""}${money(P(it))}</b>${strike(it) ? `<s>${money(strike(it))}</s>` : ""}</div>
+    ${it.promo === "pairs" ? `<div class="pm">${esc(t.pairs)}</div>` : it.promo === "bulk" ? `<div class="pm">${esc(t.bulk)}</div>` : ""}</div></button>`;
+}
+function renderGrid(){
+  const t = L(), qq = q.trim().toLowerCase();
+  let list = NEW.filter(i => (cat === "all" || i.cat === cat) && (!qq || `${i.id} ${i.brand} ${i.name}`.toLowerCase().includes(qq)));
+  list.sort((a, b) => (!!a.sold - !!b.sold) || (sort === "asc" ? a.price - b.price : sort === "desc" ? b.price - a.price : 0));
+  $("#grid").innerHTML = list.length ? list.map(card).join("") : `<p class="empty">${esc(t.empty)}</p>`;
+}
+function render(){
+  const t = L();
+  document.documentElement.lang = lang === "ru" ? "ru" : "uk";
+  document.querySelectorAll("[data-t]").forEach(e => e.textContent = t[e.dataset.t]);
+  $("#lgB").textContent = lang === "uk" ? "RU" : "UA";
+  $("#tgTop").href = $("#ctaTg").href = $("#ctTg").href = tgLink();
+  $("#tgTop").innerHTML = I.tg + `<span>${esc(t.tg)}</span>`;
+  $("#kick").innerHTML = I.gavel + esc(t.kick);
+  $("#h1").innerHTML = t.h1;
+  $("#lead").textContent = t.lead.replace("{n}", maxOff);
+  $("#ctaCat").textContent = t.ctaCat;
+  $("#ctaTg").innerHTML = I.tg + esc(t.ctaTg);
+  $("#trust").innerHTML = [["pay", t.t1h, t.t1], ["eye", t.t2h, t.t2], ["pin", t.t3h, t.t3], ["chat", t.t4h, t.t4]].map(([i, h, p]) => `<div>${I[i]}<b>${esc(h)}</b><span>${esc(p)}</span></div>`).join("");
+  if (featured) {
+    const ps = pics(featured);
+    $("#feat").dataset.k = ITEMS.indexOf(featured);
+    $("#feat").innerHTML = `${ps[0] ? `<img src="${esc(ps[0])}" alt="${esc(featured.brand + " " + featured.name)}">` : ""}<div class="ftop"><span class="chipd">${esc(t.featL)} · № ${esc(featured.id)} · ${esc(t.dayLeft)} <span id="cd">${left()}</span></span>${off(featured) ? `<span class="off">−${off(featured)}%</span>` : ""}</div><span class="dayx">−${DAY}% ${esc(t.dayExtra)}</span><div class="feat-cap"><small>${esc(String(featured.brand).toUpperCase())}</small><b>${esc(featured.name)}</b></div>${tag(featured)}`;
+  } else $("#feat").hidden = true;
+  const tk = live.map(i => `<span>№ ${esc(i.id)} · ${esc(i.brand)} ${esc(i.name)} · ${money(P(i))}${off(i) ? " · −" + off(i) + "%" : ""}</span>`).join("");
+  $("#tick").innerHTML = tk + tk;
+  $("#catH").textContent = t.catH;
+  $("#catP").textContent = t.catP.replace("{n}", live.length);
+  const cs = [{id:"all", n:t.all, c:NEW.length}, ...CATS.map(c => ({id:c.id, n:c[lang], c:NEW.filter(i => i.cat === c.id).length})).filter(c => c.c)];
+  $("#chips").innerHTML = cs.map(c => `<button class="chip" data-c="${esc(c.id)}" aria-pressed="${c.id === cat}">${esc(c.n)}<i>${c.c}</i></button>`).join("");
+  $("#q").placeholder = t.searchPh; $("#q").setAttribute("aria-label", t.searchPh);
+  $("#sort").innerHTML = [["new", t.sNew], ["asc", t.sAsc], ["desc", t.sDesc]].map(([v, n]) => `<option value="${v}"${v === sort ? " selected" : ""}>${esc(n)}</option>`).join("");
+  renderGrid();
+  $("#howH").textContent = t.oTitle;
+  $("#steps").innerHTML = [["chat", t.o1h, t.o1], ["pay", t.o2h, t.o2], ["box", t.o3h, t.o3]].map(([i, h, p]) => `<div class="step">${I[i]}<h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+  $("#alt").textContent = t.oAlt;
+  $("#usedH").textContent = t.uTitle; $("#usedP").textContent = t.uText;
+  $("#ugrid").innerHTML = USED.map(card).join("");
+  $("#used").hidden = !USED.length; document.querySelector('nav a[href="#used"]').hidden = !USED.length;
+  $("#ctH").textContent = t.ctH; $("#ctP").textContent = t.ctP;
+  $("#ctTg").innerHTML = I.tg + "@" + esc(SHOP.telegram);
+  const r = (h, a, b) => h ? `<a href="${esc(h)}" target="_blank" rel="noopener">${esc(a)}<span>${esc(b)}</span></a>` : "";
+  $("#rows").innerHTML = r(tgLink(), "Telegram", "@" + SHOP.telegram)
+    + (SHOP.channel ? r("https://t.me/" + SHOP.channel, t.chanP, "@" + SHOP.channel) : "")
+    + (SHOP.instagram ? r("https://instagram.com/" + SHOP.instagram, t.igP, "@" + SHOP.instagram) : "")
+    + (SHOP.facebook ? r(SHOP.facebook, t.fbP, "facebook") : "")
+    + (SHOP.phone ? `<a href="tel:${esc(telNum())}">${esc(t.call)}<span>${esc(SHOP.phone)}</span></a>` : "")
+    + (SHOP.phone && SHOP.viber ? `<a href="viber://chat?number=${esc(encodeURIComponent(telNum()))}">Viber<span>${esc(SHOP.phone)}</span></a>` : "")
+    + r(SHOP.olx, t.olxShop, "kyivlot.olx.ua") + r(SHOP.mono, t.monoP, "monobazar") + r(SHOP.shafa, t.shafaP, "shafa.ua");
+  $("#foot").textContent = t.foot;
+  const sl = (h, i, n) => h ? `<a href="${esc(h)}" target="_blank" rel="noopener" aria-label="${esc(n)}" title="${esc(n)}">${I[i]}</a>` : "";
+  $("#soc").innerHTML = $("#soc2").innerHTML = (SHOP.channel ? sl("https://t.me/" + SHOP.channel, "tg", t.chanP) : "") + (SHOP.instagram ? sl("https://instagram.com/" + SHOP.instagram, "ig", "Instagram") : "") + sl(SHOP.facebook, "fb", "Facebook") + sl(SHOP.shafa, "shafa", "Shafa");
+}
+
+function openLot(k){
+  const it = ITEMS[k]; if (!it) return;
+  const t = L(), o = off(it), ps = pics(it);
+  const sp = (it.specs || []).map(s => `<tr><th>${esc(lang === "ru" && s[2] ? s[2] : s[0])}</th><td>${esc(lang === "ru" && s[3] ? s[3] : s[1])}</td></tr>`).join("");
+  const pm = it.promo === "pairs" ? t.pairsLong : it.promo === "bulk" ? t.bulkLong : "";
+  $("#mdb").innerHTML = `<button class="x" data-x aria-label="×">×</button><div class="gal"><div class="sl" id="sl">${ps.map((p, i) => `<img src="${esc(p)}" alt="${esc(it.brand + " " + it.name)} ${i + 1}"${i ? ' loading="lazy"' : ""}>`).join("")}</div>${ps.length > 1 ? `<button class="gb p" data-g="-1" aria-label="←">‹</button><button class="gb n" data-g="1" aria-label="→">›</button><div class="dots">${ps.map((_, i) => `<i class="${i ? "" : "on"}"></i>`).join("")}</div>` : ""}</div>
+  <div class="inf"><div class="top"><span class="lotn">${esc(t.lotS)} № ${esc(it.id)}</span>${o ? `<span class="off">−${o}%</span>` : ""}${it.sold ? `<span class="off" style="background:#e23b2e;color:#fff">${esc(t.sold)}</span>` : ""}</div>
+  <div><small>${esc(String(it.brand).toUpperCase())}</small><h2>${esc(it.name)}</h2></div>
+  <div class="big"><b>${it.from ? esc(t.from1) + " " : ""}${money(P(it))}</b>${strike(it) ? `<s>${money(strike(it))}</s>` : ""}</div>
+  ${o ? `<div class="sv">${esc(t.save)}: ${money((it.old || it.price) - P(it))}</div>` : ""}
+  ${isDay(it) ? `<div class="note day">${esc(t.dayNote.replace("{n}", DAY))}</div>` : ""}
+  ${pm ? `<div class="note">${esc(pm)}</div>` : ""}
+  <p>${esc(txt(it.desc))}</p>
+  <table><tr><th>${esc(t.cond)}</th><td>${esc(it.cond === "used" ? t.cUsed : t.cNew)}</td></tr>${sp}</table>
+  <div class="acts">${it.sold ? "" : `<a class="btn y" href="${esc(tgLink())}" target="_blank" rel="noopener">${I.tg}${esc(t.take)} ${money(P(it))}</a>`}${it.olx ? `<a class="btn" href="${esc(it.olx)}" target="_blank" rel="noopener">${esc(t.olxAd)}</a>` : ""}${it.shafa ? `<a class="btn" href="${esc(it.shafa)}" target="_blank" rel="noopener">${esc(t.shafaAd)}</a>` : ""}</div>
+  <div class="dl">Telegram @${esc(SHOP.telegram)}${SHOP.phone ? " · " + esc(SHOP.phone) : ""}<br>${esc(t.dNp)} ${esc(t.dMeet)}</div></div>`;
+  const sl = $("#sl"), dots = [...document.querySelectorAll("#mdb .dots i")];
+  sl.addEventListener("scroll", () => { const i = Math.round(sl.scrollLeft / sl.clientWidth); dots.forEach((d, j) => d.classList.toggle("on", i === j)); }, {passive:true});
+  $("#dlg").showModal();
+}
+
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-k]"); if (c && !e.target.closest("dialog")) { openLot(+c.dataset.k); return; }
+  const ch = e.target.closest("[data-c]"); if (ch) { cat = ch.dataset.c; document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b === ch)); renderGrid(); return; }
+  const g = e.target.closest("[data-g]"); if (g) { const sl = $("#sl"); sl.scrollBy({left: sl.clientWidth * +g.dataset.g, behavior:"smooth"}); }
+});
+$("#dlg").addEventListener("click", e => { if (e.target === $("#dlg") || e.target.closest("[data-x]")) $("#dlg").close(); });
+$("#dlg").addEventListener("keydown", e => { if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const sl = $("#sl"); sl && sl.scrollBy({left: sl.clientWidth * (e.key === "ArrowRight" ? 1 : -1), behavior:"smooth"}); } });
+$("#q").addEventListener("input", e => { q = e.target.value; renderGrid(); });
+$("#sort").addEventListener("change", e => { sort = e.target.value; renderGrid(); });
+$("#lgB").onclick = () => { lang = lang === "uk" ? "ru" : "uk"; try { localStorage.setItem("kl-lang", lang); } catch(e) {} render(); };
+// логотип-бирка слегка качается за мышкой
+{ const lg = $(".logo"), im = $("#lgImg"); let raf = 0;
+  const swing = (x, y) => { im.style.transform = `rotateY(${(x * 28).toFixed(1)}deg) rotateX(${(-y * 18).toFixed(1)}deg) rotateZ(${(-x * 8).toFixed(1)}deg)`; };
+  addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || raf) return; raf = requestAnimationFrame(() => { raf = 0; const r = im.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, d = Math.hypot(e.clientX - cx, e.clientY - cy);
+    if (d > 260) { im.style.transform = ""; return; } const k = lg.matches(":hover") ? 1 : .35; swing(Math.max(-1, Math.min(1, (e.clientX - cx) / 120)) * k, Math.max(-1, Math.min(1, (e.clientY - cy) / 120)) * k); }); });
+  lg.addEventListener("pointerleave", () => { im.style.transform = ""; }); }
+render();
+setInterval(() => { if (kyivDate() !== dayKey) { dayKey = kyivDate(); featured = pickDay(); render(); } const c = $("#cd"); if (c) c.textContent = left(); }, 1000);
+}
+</script>
+</body>
+</html>
