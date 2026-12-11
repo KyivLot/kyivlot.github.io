@@ -173,7 +173,14 @@ th{color:var(--mute);font-weight:500;width:42%;padding-right:10px}
 .x{position:absolute;top:10px;right:10px;z-index:4;width:44px;height:44px;border-radius:50%;border:0;background:#0b0b0acc;color:#fff;font-size:24px;line-height:1}
 @media(max-width:900px){
  .hero{grid-template-columns:1fr}
- .feat{aspect-ratio:5/4;order:-1}
+ .feat{aspect-ratio:auto;order:-1;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--bg2);text-align:left}
+ .feat img{flex:1 1 100%;height:auto;aspect-ratio:4/3;background:var(--ph)}
+ .feat:hover img{transform:none}
+ .feat .ftop{gap:8px;flex-wrap:wrap}
+ .feat-cap{position:static;flex:1 1 150px;padding:4px 0 14px 16px;background:none;color:var(--ink)}
+ .feat-cap b{max-width:none;font-size:18px}
+ .feat .ptag{position:relative;right:auto;bottom:auto;flex:none;margin:0 16px 14px 0}
+ .dayx{position:static;order:3;flex:1 1 100%;margin:-4px 16px 16px;transform:none;text-align:center;font-size:12px;padding:9px 10px}
  .hd nav,header .soc{display:none}
  .lg{margin-left:auto}
  .steps,.ct{grid-template-columns:1fr}
