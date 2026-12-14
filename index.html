@@ -876,8 +876,8 @@ const LNG=['uk','ru','en'],MOB=matchMedia('(max-width:860px)');document.querySel
  hws.forEach(h=>{h.addEventListener('mouseenter',()=>h.classList.add('on'));h.addEventListener('mouseleave',()=>h.classList.remove('on'))});
  drawHow()}
 // ---------- loader ----------
-(function(){const ld=$('ld');let seen=false;try{seen=sessionStorage.getItem('kl-ld')}catch(e){}
- if(seen||q.get('noload')){ld.remove();return}try{sessionStorage.setItem('kl-ld',1)}catch(e){}
+(function(){const ld=$('ld');
+ if(q.get('noload')||q.get('rcpt')||/^#lot-/.test(location.hash)){ld.remove();return}
  const c=$('ldc').getContext('2d'),t=$('ldt');const words=[T('Вперше'),T('Вдруге'),'<b>'+T('Продано')+'</b>'];let k=0;drawPix(FR.up,c);
  const hit=()=>{drawPix(FR.hit,c);const r=$('ldc').getBoundingClientRect();sparks(r.left+r.width*.12,r.top+r.height*.95,true);t.innerHTML=words[k++];setTimeout(()=>drawPix(FR.up,c),140)};
  const end=()=>{ld.classList.add('go');setTimeout(()=>ld.remove(),950)};
