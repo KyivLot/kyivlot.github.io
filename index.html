@@ -875,6 +875,17 @@ const LNG=['uk','ru','en'],MOB=matchMedia('(max-width:860px)');document.querySel
  else how.classList.add('seen');
  hws.forEach(h=>{h.addEventListener('mouseenter',()=>h.classList.add('on'));h.addEventListener('mouseleave',()=>h.classList.remove('on'))});
  drawHow()}
+
+// ---------- SEO: schema.org JSON-LD (built from data/lots.js, so admin edits stay in sync) ----------
+try{const base=location.origin+location.pathname.replace(/[^/]*$/,''),abs=u=>new URL(u,base).href;
+ const items=L.map((l,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Product',name:`${l.b} ${l.name}`,brand:{'@type':'Brand',name:l.b},sku:String(l.id),
+  image:abs(img(l)),description:String(l.desc||'').slice(0,500),url:`${base}#lot-${l.id}`,
+  offers:{'@type':'Offer',priceCurrency:'UAH',price:String(l.c),itemCondition:'https://schema.org/NewCondition',
+   availability:l.sold?'https://schema.org/SoldOut':'https://schema.org/InStock',url:`${base}#lot-${l.id}`,seller:{'@type':'Organization',name:'KyivLot'}}}}));
+ const ld=[{'@context':'https://schema.org','@type':'OnlineStore',name:'KyivLot',url:base,logo:abs('icon-192.png'),email:'kyivlot@gmail.com',telephone:'+380974229585',
+   address:{'@type':'PostalAddress',addressLocality:'Київ',addressCountry:'UA'},sameAs:['https://t.me/kyivlot','https://www.instagram.com/kyivlot/','https://www.facebook.com/profile.php?id=61597559096167','https://kyivlot.olx.ua/uk/home/','https://shafa.ua/uk/member/user-670640445']},
+  {'@context':'https://schema.org','@type':'ItemList',name:'Каталог KyivLot',numberOfItems:items.length,itemListElement:items}];
+ const sc=document.createElement('script');sc.type='application/ld+json';sc.textContent=JSON.stringify(ld);document.head.appendChild(sc)}catch(e){}
 // ---------- loader ----------
 (function(){const ld=$('ld');
  if(q.get('noload')||q.get('rcpt')||/^#lot-/.test(location.hash)){ld.remove();return}
