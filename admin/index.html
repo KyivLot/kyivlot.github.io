@@ -137,7 +137,7 @@ details[open]>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
   <div id="phWrap">
    <div class="phs" id="phs"></div>
    <label class="ck" style="margin-top:10px"><input type="checkbox" id="fWhite" checked> Фото на білому фоні: вирівняти фон до чисто-білого</label>
-   <label class="ck" id="kitL"><input type="checkbox" id="fKit"> Додати фото комплекту Versace (коробка, футляр, сертифікат)</label>
+   <label class="ck" id="kitL"><input type="checkbox" id="fKit"> <span id="kitT">Додати фото комплекту Versace (коробка, футляр, сертифікат)</span></label>
   </div>
   <p class="note hide" id="phOld">Фото цього лота з основного набору. Щоб замінити, надішліть нові фото Claude.</p>
   <h4>Опис</h4>
@@ -303,7 +303,7 @@ function readEd(){const n=v=>v===''?'':+v;E.id=+F('fId').value;E.cat=F('fCat').v
 function drawSpecs(){$('specs').innerHTML=(E.specs||[]).map(([k,v])=>`<div class="sr"><input value="${esc(k)}" placeholder="Назва"><input value="${esc(v)}" placeholder="Значення"><button data-rm aria-label="Видалити">×</button></div>`).join('')}
 $('specs').onclick=e=>{if(e.target.closest('[data-rm]'))e.target.closest('.sr').remove()};
 $('addSpec').onclick=()=>{readEd();E.specs.push(['','']);drawSpecs();const r=$('specs').lastElementChild;r&&r.children[0].focus()};
-function drawPh(){const a=E.img||[];$('kitL').classList.toggle('hide',E.cat!='glasses');
+function drawPh(){const a=E.img||[];$('kitL').classList.toggle('hide',E.cat!='glasses'&&E.cat!='bags');$('kitT').textContent=E.cat=='bags'?'Додати фото комплекту Coach (конверт, лист, картки)':'Додати фото комплекту Versace (коробка, футляр, сертифікат)';
  $('phs').innerHTML=a.map((p,i)=>`<div class="ph">${i?'':'<i>ГОЛОВНЕ</i>'}<img src="${esc(IMG[p]?'data:image/jpeg;base64,'+IMG[p]:'../'+p)}" alt=""><div class="b"><button data-mv="${i}" data-d="-1" aria-label="Ліворуч">←</button><button data-dl="${i}" aria-label="Видалити">×</button><button data-mv="${i}" data-d="1" aria-label="Праворуч">→</button></div></div>`).join('')+`<div class="addph" id="addPh">+ Додати фото<br>(камера або галерея)</div>`;
  $('addPh').onclick=()=>$('file').click()}
 $('phs').onclick=e=>{const m=e.target.closest('[data-mv]'),d=e.target.closest('[data-dl]');if(!m&&!d)return;readEd();const a=E.img;
@@ -329,7 +329,7 @@ $('edDel').onclick=()=>{if(!confirm(`Видалити лот № ${E.id} «${E.b
 $('edDup').onclick=()=>{readEd();const c=JSON.parse(JSON.stringify(E));c.id=nextId(c.cat);delete c.img;delete c.p;delete c.n;delete c.sold;delete c.q;delete c.st;c.hide=true;
  if(LOTS[EI]&&LOTS[EI].p&&OLDKIT.has(LOTS[EI].p))c.kit=true;c.img=[];openEd(-1,c,true);toast('Копія: додайте фото і зніміть «Чернетку»')};
 const OLDKIT=new Set(['g1','g2','g3','g5','g7','g8','g9','g10','g11','g12','g13']);
-$('new').onclick=()=>{const c=cat=='all'?'glasses':cat;openEd(-1,{id:nextId(c),cat:c,b:c=='glasses'?'Versace':'',name:'',c:c=='glasses'?1399:0,o:c=='glasses'?3999:0,from:false,sold:false,desc:'',specs:JSON.parse(JSON.stringify(TPL[c]||[])),img:[],kit:c=='glasses'})};
+$('new').onclick=()=>{const c=cat=='all'?'glasses':cat;openEd(-1,{id:nextId(c),cat:c,b:c=='glasses'?'Versace':'',name:'',c:c=='glasses'?1399:0,o:c=='glasses'?3999:0,from:false,sold:false,desc:'',specs:JSON.parse(JSON.stringify(TPL[c]||[])),img:[],kit:c=='glasses'||c=='bags'})};
 
 /* ---------------- photos ---------------- */
 async function processImg(file,white){let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){
