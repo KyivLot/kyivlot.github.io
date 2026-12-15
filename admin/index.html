@@ -156,6 +156,7 @@ details[open]>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 </section>
 <input type="file" id="file" accept="image/*" multiple hidden>
 
+<script src="../data/lotpage.js"></script>
 <script>
 (()=>{
 'use strict';
@@ -255,6 +256,11 @@ $('save').onclick=async()=>{busy('Зберігаю на сайт…');
   const clean=LOTS.map(l=>{const c={...l};delete c._new;return c});
   files.push({path:'data/lots.js',text:'window.KL='+JSON.stringify({lots:clean},null,1)+';\n'});
   if(JSON.stringify(PR.codes)!==PR0)files.push({path:'data/promos.js',text:await promosJS()});
+  if(window.KLPAGE){ // static SEO pages /lot/ID/ + sitemap: only what changed
+   const L0=JSON.parse(LOTS0),A=KLPAGE.pages(L0),B=KLPAGE.pages(clean);
+   for(const [p,h] of Object.entries(B))if(A[p]!==h)files.push({path:p,text:h});
+   for(const p of Object.keys(A))if(!(p in B))files.push({path:p,del:true});
+   const sm=KLPAGE.sitemap(clean);if(sm!==KLPAGE.sitemap(L0))files.push({path:'sitemap.xml',text:sm})}
   const c=changes();await commit(files,'Admin: '+c.join(', '));
   LOTS=clean;LOTS0=JSON.stringify(LOTS);PR0=JSON.stringify(PR.codes);IMG={};const n=await readFile('data/lots.js');SHA0=n&&n.sha;
   busy();drawList();upd();toast('Збережено. Сайт оновиться приблизно за 1 хвилину.')}
