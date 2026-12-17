@@ -422,6 +422,30 @@ header .cartb+.tg{margin-left:0}
 .gopt:has(input:checked){border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .gopt:has(input:checked):after{content:"✓";position:absolute;top:6px;right:6px;width:20px;height:20px;display:grid;place-items:center;background:var(--acc);color:#fff;font-size:12px;font-weight:700}
 .gopt:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.gopt .gz{position:absolute;top:6px;left:6px;width:28px;height:28px;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#141414;border:1px solid rgba(0,0,0,.12);cursor:zoom-in;padding:0;z-index:1;transition:background .2s,transform .2s}
+.gopt .gz:hover{background:#fff;transform:scale(1.08)}.gopt .gz svg{width:15px;height:15px}
+.gopts.none .gopt{opacity:.55}.gopts.none .gopt:hover{opacity:1}
+.ghint{font-size:12px;color:var(--dim);margin:6px 0 0;line-height:1.4}.ghint b{color:var(--ink);font-weight:600}
+.gift .gt span{cursor:zoom-in}
+.glb{position:fixed;inset:0;z-index:60;background:#0b0b0b;display:none;flex-direction:column;color:#f3efe4;touch-action:pan-y}
+.glb.on{display:flex;animation:glbIn .25s ease-out}@keyframes glbIn{from{opacity:0}}
+.glb .gtop{display:flex;align-items:center;gap:14px;padding:14px clamp(14px,3vw,32px)}
+.glb .gtop b{font-weight:500;font-size:clamp(15px,1.6vw,19px);flex:1;min-width:0}
+.glb .gtop small{font-size:12px;color:#9a958a;letter-spacing:.08em}
+.glb button{background:none;border:1px solid rgba(255,255,255,.18);color:inherit;cursor:pointer;font:inherit}
+.glb .gx{width:44px;height:44px;font-size:22px;line-height:1}.glb .gx:hover{background:rgba(255,255,255,.08)}
+.glb .gstage{flex:1;min-height:0;position:relative;display:grid;place-items:center;padding:0 clamp(8px,6vw,90px)}
+.glb .gstage div{width:100%;height:100%;background:#fff;display:grid;place-items:center;max-width:1400px}
+.glb .gstage img{max-width:94%;max-height:94%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+.glb .ga{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;font-size:26px;background:rgba(0,0,0,.35)}
+.glb .ga:hover{background:rgba(0,0,0,.6)}.glb .ga.p{left:clamp(6px,1.5vw,24px)}.glb .ga.n{right:clamp(6px,1.5vw,24px)}
+.glb .gbot{display:flex;align-items:center;gap:12px;padding:12px clamp(14px,3vw,32px) max(14px,env(safe-area-inset-bottom));flex-wrap:wrap}
+.glb .gth{display:flex;gap:6px;flex:1;min-width:0;overflow-x:auto}
+.glb .gth button{flex:none;width:58px;height:58px;padding:0;background:#fff;opacity:.5;display:grid;place-items:center}
+.glb .gth button.on{opacity:1;outline:2px solid var(--acc);outline-offset:1px}.glb .gth img{max-width:88%;max-height:88%}
+.glb .gsel{padding:13px 22px;background:var(--acc);border-color:var(--acc);color:#141414;font-weight:600;letter-spacing:.02em}
+.glb .gsel.on{background:none;color:var(--acc)}
+@media (max-width:600px){.glb .ga{width:38px;height:52px;font-size:22px}.glb .gstage{padding:0}.glb .gsel{width:100%}}
 @media (prefers-reduced-motion:reduce){.gift .gm i,.gift.ok .gt span,.gift.ok:after{transition:none;animation:none}}
 .cb>.err{color:#b3261e;font-size:12px;margin-top:-8px}
 .reqs,.rcp{border:1px solid var(--acc);padding:14px;display:flex;flex-direction:column;gap:10px}.reqs h5,.rcp h5{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.reqs pre{white-space:pre-wrap;font:15px/1.5 inherit;font-family:inherit;color:var(--ink);margin:0}.rf{cursor:pointer}
@@ -815,19 +839,44 @@ const KG=window.KLG||{},GMIN=+KG.min||1000,GIFTS=(KG.items||[]).filter(g=>!g.off
 Object.assign(UI,{'Подарунок до замовлення':['Подарок к заказу','Free gift with your order'],'Подарунок':['Подарок','Gift'],'Оберіть подарунок':['Выберите подарок','Choose your gift'],'Подарунок Ваш!':['Подарок Ваш!','The gift is yours!'],
  'Оберіть його на наступному кроці, під час оформлення.':['Выберите его на следующем шаге, при оформлении.','Choose it at the next step, during checkout.'],'Додайте товарів ще на':['Добавьте товаров ещё на','Add another'],
  'і оберете подарунок безкоштовно.':['и выберете подарок бесплатно.','and pick a gift for free.'],'Для замовлень від':['Для заказов от','For orders from'],'безкоштовно, разом із замовленням.':['бесплатно, вместе с заказом.','free, shipped with your order.'],
- 'Оберіть подарунок зі списку.':['Выберите подарок из списка.','Please choose a gift.'],'Подарунок закінчився, оберіть інший.':['Подарок закончился, выберите другой.','This gift is out of stock, choose another.']});
+ 'Оберіть подарунок зі списку.':['Выберите подарок из списка.','Please choose a gift.'],'Подарунок закінчився, оберіть інший.':['Подарок закончился, выберите другой.','This gift is out of stock, choose another.'],
+ 'Натисніть на обраний подарунок ще раз, якщо він не потрібен.':['Нажмите на выбранный подарок ещё раз, если он не нужен.','Tap the selected gift again if you don\'t need it.'],
+ 'Без подарунка.':['Без подарка.','No gift.'],'Оберіть будь-який, якщо передумаєте.':['Выберите любой, если передумаете.','Pick any if you change your mind.'],
+ 'Переглянути фото':['Посмотреть фото','View photos'],'Обрати цей подарунок':['Выбрать этот подарок','Choose this gift'],'Обрано ✓':['Выбрано ✓','Selected ✓'],'Закрити':['Закрыть','Close'],'фото':['фото','photos']});
 const GN=g=>LANG!='uk'&&g[LANG]?g[LANG]:g.name;
 const giftOk=()=>GIFTS.length&&cartTot()>=GMIN;
 let GIFT='';try{GIFT=localStorage.getItem('kl-gift')||''}catch(e){}
+const GZICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
 const GICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5"/><path d="M2.5 9h19v-3.5h-19zM12 5.5v15"/><path d="M12 5.5c-1.5-3.2-5.6-3.2-5.3-.6.2 1.7 3.6.6 5.3.6zm0 0c1.5-3.2 5.6-3.2 5.3-.6-.2 1.7-3.6.6-5.3.6z"/></svg>';
 function giftMeter(){if(!GIFTS.length)return'';const t=cartTot(),ok=t>=GMIN,pc=Math.min(100,Math.round(t/GMIN*100));
  const names=GIFTS.map(GN).join(', ').toLowerCase();
  return `<div class="gift${ok?' ok':''}"><div class="gh">${GICO}<div>${ok?`<b>${T('Подарунок Ваш!')}</b><small>${T('Оберіть його на наступному кроці, під час оформлення.')}</small>`:`<b>${T('Подарунок до замовлення')}</b><small>${T('Додайте товарів ще на')} ${fmt(GMIN-t)} ₴ ${T('і оберете подарунок безкоштовно.')}</small>`}</div></div>
  ${ok?'':`<div class="gm" role="progressbar" aria-valuemin="0" aria-valuemax="${GMIN}" aria-valuenow="${t}"><i style="width:${pc}%"></i></div>`}
- <div class="gt" title="${esc(names)}">${GIFTS.slice(0,5).map(g=>`<span><img src="${esc(g.img[0])}" alt="${esc(GN(g))}" loading="lazy"></span>`).join('')}</div></div>`}
-function giftPick(){if(!GIFTS.length)return'';if(!giftOk())return giftMeter();if(!GIFTS.some(g=>g.id==GIFT))GIFT=GIFTS[0].id;
+ <div class="gt" title="${esc(names)}">${GIFTS.slice(0,5).map(g=>`<span data-gz="${esc(g.id)}" role="button" tabindex="0" title="${esc(GN(g))}"><img src="${esc(g.img[0])}" alt="${esc(GN(g))}" loading="lazy"></span>`).join('')}</div></div>`}
+function giftPick(){if(!GIFTS.length)return'';if(!giftOk())return giftMeter();if(GIFT!='none'&&!GIFTS.some(g=>g.id==GIFT))GIFT=GIFTS[0].id;
  return `<h5>${T('Подарунок')}</h5><p class="cempty" style="padding:0;margin:-4px 0 0;font-size:13px;text-align:left">${T('Для замовлень від')} ${fmt(GMIN)} ₴, ${T('безкоштовно, разом із замовленням.')}</p>
- <div class="gopts" role="radiogroup" aria-label="${T('Оберіть подарунок')}">${GIFTS.map(g=>`<label class="gopt"><input type="radio" name="gift" value="${esc(g.id)}" ${g.id==GIFT?'checked':''}><div class="gi"><img src="${esc(g.img[0])}" alt="" loading="lazy"></div><span>${esc(GN(g))}</span></label>`).join('')}</div>`}
+ <div class="gopts${GIFT=='none'?' none':''}" role="group" aria-label="${T('Оберіть подарунок')}">${GIFTS.map(g=>`<label class="gopt"><input type="checkbox" name="gift" value="${esc(g.id)}" ${g.id==GIFT?'checked':''}><button type="button" class="gz" data-gz="${esc(g.id)}" aria-label="${T('Переглянути фото')}: ${esc(GN(g))}" title="${T('Переглянути фото')}">${GZICO}</button><div class="gi"><img src="${esc(g.img[0])}" alt="" loading="lazy"></div><span>${esc(GN(g))}${g.img.length>1?`<small style="display:block;color:var(--dim);font-size:11px;margin-top:2px">${g.img.length} ${T('фото')}</small>`:''}</span></label>`).join('')}</div>
+ <p class="ghint" id="ghint">${giftHint()}</p>`}
+function giftHint(){return GIFT=='none'?`<b>${T('Без подарунка.')}</b> ${T('Оберіть будь-який, якщо передумаєте.')}`:T('Натисніть на обраний подарунок ще раз, якщо він не потрібен.')}
+function giftSet(id){GIFT=id||'none';try{localStorage.setItem('kl-gift',GIFT)}catch(x){}const f=$('cf');if(!f)return;f.querySelectorAll('input[name=gift]').forEach(i=>i.checked=i.value==GIFT);const o=f.querySelector('.gopts');o&&o.classList.toggle('none',GIFT=='none');const h=$('ghint');h&&(h.innerHTML=giftHint())}
+/* fullscreen gift viewer */
+let GLB=null,glbG=null,glbI=0;
+function glbShow(i){const g=glbG,n=g.img.length;glbI=(i+n)%n;GLB.querySelector('.gstage img').src=g.img[glbI];GLB.querySelector('.gtop small').textContent=`${glbI+1} / ${n}`;
+ GLB.querySelectorAll('.gth button').forEach((b,k)=>b.classList.toggle('on',k==glbI));GLB.querySelectorAll('.ga').forEach(b=>b.hidden=n<2)}
+function glbSel(){const b=GLB.querySelector('.gsel'),on=GIFT==glbG.id;b.classList.toggle('on',on);b.textContent=on?T('Обрано ✓'):T('Обрати цей подарунок');b.hidden=!$('cf')||!$('cf').querySelector('input[name=gift]')}
+function glbOpen(id){const g=GIFTS.find(x=>x.id==id);if(!g)return;glbG=g;
+ if(!GLB){GLB=document.createElement('div');GLB.className='glb';GLB.setAttribute('role','dialog');GLB.setAttribute('aria-modal','true');
+  GLB.innerHTML=`<div class="gtop"><b></b><small></small><button type="button" class="gx" aria-label="">×</button></div><div class="gstage"><div><img alt=""></div><button type="button" class="ga p" aria-label="‹">‹</button><button type="button" class="ga n" aria-label="›">›</button></div><div class="gbot"><div class="gth"></div><button type="button" class="gsel"></button></div>`;
+  document.body.appendChild(GLB);
+  GLB.addEventListener('click',e=>{const t=e.target;if(t.closest('.gx')||t.classList.contains('gstage'))return glbClose();if(t.closest('.ga.p'))return glbShow(glbI-1);if(t.closest('.ga.n'))return glbShow(glbI+1);
+   const th=t.closest('[data-gi]');if(th)return glbShow(+th.dataset.gi);if(t.closest('.gsel')){giftSet(GIFT==glbG.id?'none':glbG.id);glbSel();if(GIFT==glbG.id)setTimeout(glbClose,350)}});
+  let x0=null;GLB.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});GLB.addEventListener('touchend',e=>{if(x0==null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(dx)>40)glbShow(glbI+(dx<0?1:-1))},{passive:true})}
+ GLB.querySelector('.gtop b').textContent=GN(g);GLB.querySelector('.gx').setAttribute('aria-label',T('Закрити'));GLB.querySelector('.gstage img').alt=GN(g);
+ GLB.querySelector('.gth').innerHTML=g.img.map((u,k)=>`<button type="button" data-gi="${k}"><img src="${esc(u)}" alt=""></button>`).join('');
+ glbShow(0);glbSel();GLB.classList.add('on');GLB.querySelector('.gx').focus()}
+function glbClose(){if(GLB)GLB.classList.remove('on')}
+addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches&&e.target.matches('span[data-gz]')){e.preventDefault();return glbOpen(e.target.dataset.gz)}if(!GLB||!GLB.classList.contains('on'))return;if(e.key=='Escape'){e.stopImmediatePropagation();e.preventDefault();glbClose()}else if(e.key=='ArrowLeft')glbShow(glbI-1);else if(e.key=='ArrowRight')glbShow(glbI+1)},true);
+document.addEventListener('click',e=>{const z=e.target.closest('[data-gz]');if(!z)return;e.preventDefault();e.stopPropagation();glbOpen(z.dataset.gz)},true);
 function saveCart(){try{localStorage.setItem('kl-cart',JSON.stringify(CART))}catch(e){}const n=CART.reduce((s,x)=>s+x.qty,0)||'';$('cartN').textContent=n;$('cartN2').textContent=n;window.drawHow&&drawHow()}
 function addCart(id){const l=L.find(x=>x.id==id);if(!l||l.sold)return;if(!inCart(id))CART.push({id,qty:1});saveCart();if(curL&&curL.id==id){$('spec').innerHTML=specHTML(curL);fillBar(curL)}openCart('list')}
 function openCart(st){if(st)cStep=st;if(cStep=='done'&&!cOrder)cStep='list';drawCart();$('cart').classList.add('on');$('cshade').classList.add('on');$('cart').setAttribute('aria-hidden','false')}
@@ -868,29 +917,29 @@ function drawCart(){const b=$('cBody');
  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
  ${pin}${tot}<p class="err" id="cerr"></p>
  <button class="cbtn" type="submit">${T('Підтвердити замовлення')}</button><button class="cbtn o" type="button" data-back>${T('Назад до кошика')}</button></form>`;
- const f=$('cf');f.onchange=e=>{if(e.target.name=='dl')$('npf').hidden=e.target.value=='pick';if(e.target.name=='gift'){GIFT=e.target.value;try{localStorage.setItem('kl-gift',GIFT)}catch(x){}}};f.onsubmit=e=>{e.preventDefault();submitOrder(f)}}
+ const f=$('cf');f.onchange=e=>{if(e.target.name=='dl')$('npf').hidden=e.target.value=='pick';if(e.target.name=='gift')giftSet(e.target.checked?e.target.value:'none')};f.onsubmit=e=>{e.preventDefault();submitOrder(f)}}
 function submitOrder(f){const v=k=>(f.elements[k]?.value||'').trim();const bad=[];const pc=$('pcode');if(pc&&pc.value.trim().toUpperCase().replace(/\s/g,'')!=PROMO){document.querySelector('[data-promo]').click();return}
  const ph=v('ph').replace(/[^\d+]/g,'').replace(/^0/,'+380').replace(/^380/,'+380');
  const chk=(k,ok)=>{f.elements[k].classList.toggle('bad',!ok);if(!ok)bad.push(k)};
  ['ln','fn','mn'].forEach(k=>chk(k,v(k).length>=2));chk('ph',/^\+380\d{9}$/.test(ph));chk('em',/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v('em')));
  const dl=f.elements.dl.value,pay=f.elements.pay.value;if(dl=='np'){chk('city',v('city').length>=2);chk('br',/\d/.test(v('br')))}
  if(bad.length){$('cerr').textContent=T('Перевірте виділені поля.');f.elements[bad[0]].focus();return}
- const gsel=giftOk()?GIFTS.find(g=>g.id==(f.elements.gift?.value||'')):null;if(giftOk()&&!gsel){$('cerr').textContent=T('Оберіть подарунок зі списку.');return}
+ const gsel=giftOk()?GIFTS.find(g=>g.id==(f.querySelector('input[name=gift]:checked')?.value||'')):null,gnone=giftOk()&&!gsel;
  if(v('website'))return;
  BUY={ln:v('ln'),fn:v('fn'),mn:v('mn'),ph,em:v('em'),dl,city:v('city'),br:v('br'),pay};try{localStorage.setItem('kl-buyer',JSON.stringify(BUY))}catch(e){}
  const d=new Date(),p2=n=>String(n).padStart(2,'0');const no=`KL-${p2(d.getFullYear()%100)}${p2(d.getMonth()+1)}${p2(d.getDate())}-${Math.random().toString(36).slice(2,6).toUpperCase()}`;
  const lines=CART.map(x=>{const l=L.find(y=>y.id==x.id);return `• № ${l.id} ${l.b} ${l.name}${x.qty>1?' ×'+x.qty:''}: ${fmt(unitP(l)*x.qty)} ₴`});
- const text=[`Замовлення ${no}`,...lines,...(promoPct()?[`Промокод ${PROMO}: −${promoPct()}% (−${fmt(promoOff())} ₴)`]:[]),`Разом: ${fmt(cartTot())} ₴`,'',`ПІБ: ${BUY.ln} ${BUY.fn} ${BUY.mn}`,`Телефон: ${ph}`,`Пошта: ${BUY.em}`,dl=='np'?`Доставка: Нова пошта, ${BUY.city}, № ${BUY.br}`:'Доставка: самовивіз (Поділ / Оболонь)',`Оплата: ${pay=='card'?'за реквізитами':'при отриманні'}`,...(gsel?['🎁 Подарунок: '+gsel.name]:[]),...(v('cm')?['Коментар: '+v('cm')]:[])].join('\n');
+ const text=[`Замовлення ${no}`,...lines,...(promoPct()?[`Промокод ${PROMO}: −${promoPct()}% (−${fmt(promoOff())} ₴)`]:[]),`Разом: ${fmt(cartTot())} ₴`,'',`ПІБ: ${BUY.ln} ${BUY.fn} ${BUY.mn}`,`Телефон: ${ph}`,`Пошта: ${BUY.em}`,dl=='np'?`Доставка: Нова пошта, ${BUY.city}, № ${BUY.br}`:'Доставка: самовивіз (Поділ / Оболонь)',`Оплата: ${pay=='card'?'за реквізитами':'при отриманні'}`,...(gsel?['🎁 Подарунок: '+gsel.name]:gnone?['🎁 Подарунок: без подарунка (відмовився)']:[]),...(v('cm')?['Коментар: '+v('cm')]:[])].join('\n');
  if(ORDER_API){const btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent=T('Надсилаємо…');
   const items=CART.map(x=>{const l=L.find(y=>y.id==x.id);return{id:l.id,name:`${l.b} ${l.name}`,qty:x.qty,price:unitP(l)}});
-  fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...BUY,cm:v('cm'),promo:PROMO,lang:LANG,items,gift:gsel?{id:gsel.id,name:gsel.name}:null,website:v('website')})}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;finishOrder({api:1,no:r.no,key:r.key,req:r.requisites||'',pay})}).catch(()=>finishOrder({no,text,pay}));return}
+  fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({...BUY,cm:v('cm'),promo:PROMO,lang:LANG,items,gift:gsel?{id:gsel.id,name:gsel.name}:gnone?{id:'none',name:'Без подарунка'}:null,website:v('website')})}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;finishOrder({api:1,no:r.no,key:r.key,req:r.requisites||'',pay})}).catch(()=>finishOrder({no,text,pay}));return}
  finishOrder({no,text,pay})}
 function finishOrder(o){cOrder=o;CART=[];PROMO='';try{localStorage.removeItem('kl-promo')}catch(e){}saveCart();if(curL&&$('pv').classList.contains('on')){$('spec').innerHTML=specHTML(curL);fillBar(curL)}cStep='done';drawCart();$('cBody').scrollTop=0}
 function sendReceipt(file){if(!file||!cOrder)return;const st=$('rcs');if(file.size>7e6){st.textContent=T('Файл завеликий (макс. 7 МБ).');return}st.textContent=T('Надсилаємо…');
  const fr=new FileReader();fr.onload=()=>fetch(ORDER_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'receipt',no:cOrder.no,key:cOrder.key,name:file.name,type:file.type,data:String(fr.result).split(',')[1]})}).then(r=>r.json()).then(r=>{if(!r.ok)throw 0;cOrder.rcp=1;st.textContent='✓ '+T('Квитанцію отримано')}).catch(()=>st.textContent=T('Не вдалося надіслати. Надішліть квитанцію менеджеру в Telegram.'));fr.readAsDataURL(file)}
 $('cBody').onclick=e=>{const t=e.target;
  if(t.closest('[data-copy]')){navigator.clipboard?.writeText(cOrder.req);t.closest('[data-copy]').textContent='✓ '+T('Скопійовано');return}
- if(t.closest('[data-cx]')){closeCart();return}if(t.closest('[data-promo]')){const cf=$('cf');if(cf)['ln','fn','mn','ph','em','city','br'].forEach(k=>BUY[k]=cf.elements[k].value),BUY.dl=cf.elements.dl.value,BUY.pay=cf.elements.pay.value,BUY.cm=cf.elements.cm.value,cf.elements.gift&&(GIFT=cf.elements.gift.value);PROMO=$('pcode').value.trim().toUpperCase().replace(/\s/g,'');try{localStorage.setItem('kl-promo',PROMO)}catch(e){}drawCart();return}
+ if(t.closest('[data-cx]')){closeCart();return}if(t.closest('[data-promo]')){const cf=$('cf');if(cf)['ln','fn','mn','ph','em','city','br'].forEach(k=>BUY[k]=cf.elements[k].value),BUY.dl=cf.elements.dl.value,BUY.pay=cf.elements.pay.value,BUY.cm=cf.elements.cm.value,PROMO=$('pcode').value.trim().toUpperCase().replace(/\s/g,'');try{localStorage.setItem('kl-promo',PROMO)}catch(e){}drawCart();return}
  if(t.closest('[data-go]')){const pc=$('pcode');if(pc&&pc.value.trim()){PROMO=pc.value.trim().toUpperCase().replace(/\s/g,'');try{localStorage.setItem('kl-promo',PROMO)}catch(e){}if(!promoPct()){drawCart();return}}cStep='form';drawCart();return}if(t.closest('[data-back]')){cStep='list';drawCart();return}
  const q=t.closest('[data-q]');if(q){const x=CART.find(c=>c.id==q.dataset.id),l=L.find(y=>y.id==x.id);x.qty=Math.max(1,Math.min(maxQ(l),x.qty+ +q.dataset.q));saveCart();drawCart();return}
  const r=t.closest('[data-rm]');if(r){e.preventDefault();CART=CART.filter(c=>c.id!=r.dataset.rm);saveCart();drawCart();if(curL){$('spec').innerHTML=specHTML(curL);fillBar(curL)}}};

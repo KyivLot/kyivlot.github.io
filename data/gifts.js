@@ -3,21 +3,23 @@ window.KLG={
  "items": [
   {
    "id": "curler",
-   "name": "Щипці для вій з підігрівом",
-   "ru": "Щипцы для ресниц с подогревом",
-   "en": "Heated eyelash curler",
+   "name": "Стайлер для вій з підігрівом",
+   "ru": "Стайлер для ресниц с подогревом",
+   "en": "Heated eyelash styler",
    "img": [
     "img/gift-curler-1.jpg",
     "img/gift-curler-2.jpg",
-    "img/gift-curler-3.jpg"
+    "img/gift-curler-3.jpg",
+    "img/gift-curler-4.jpg",
+    "img/gift-curler-5.jpg"
    ],
    "q": 40
   },
   {
    "id": "paris",
-   "name": "Сумка-шопер «Paris»",
-   "ru": "Сумка-шопер «Paris»",
-   "en": "«Paris» tote bag",
+   "name": "Сумка «Paris» на блискавці",
+   "ru": "Сумка «Paris» на молнии",
+   "en": "«Paris» zip bag",
    "img": [
     "img/gift-paris-1.jpg",
     "img/gift-paris-2.jpg"
@@ -25,9 +27,9 @@ window.KLG={
   },
   {
    "id": "flamingo",
-   "name": "Сумка-шопер «Flamingo»",
-   "ru": "Сумка-шопер «Flamingo»",
-   "en": "«Flamingo» tote bag",
+   "name": "Сумка «Flamingo» на блискавці",
+   "ru": "Сумка «Flamingo» на молнии",
+   "en": "«Flamingo» zip bag",
    "img": [
     "img/gift-flamingo-1.jpg",
     "img/gift-flamingo-2.jpg"
