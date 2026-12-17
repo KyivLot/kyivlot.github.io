@@ -71,6 +71,10 @@ details[open]>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 .bar .msg{flex:1;font-size:13px;color:var(--dim)}
 .ed .bar{z-index:11}
 .prm{display:grid;grid-template-columns:1fr 90px 44px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.gf{border:1px solid var(--line);padding:12px;display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.gf.off{opacity:.55}
+.gf .gtop{display:flex;gap:10px;align-items:center}
+.gf .gtop b{flex:1;font-size:15px}
 .prm b{font-family:"Courier New",monospace;font-size:16px;letter-spacing:.05em}
 .note{color:var(--dim);font-size:13px}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:30;background:var(--ink);color:#111;padding:10px 16px;font-weight:600;max-width:92vw;text-align:center}
@@ -103,7 +107,7 @@ details[open]>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 <!-- ===== app ===== -->
 <div id="vApp" class="hide">
  <header><b>KYIVLOT</b><span>адмінка</span><span class="sp"></span><a href="../" target="_blank" style="color:var(--dim);font-size:13px">Сайт ↗</a><button id="out" style="padding:7px 10px;font-size:13px">Вийти</button></header>
- <div class="tabs"><button data-tab="lots" aria-pressed="true">Лоти</button><button data-tab="promo" aria-pressed="false">Промокоди</button></div>
+ <div class="tabs"><button data-tab="lots" aria-pressed="true">Лоти</button><button data-tab="promo" aria-pressed="false">Промокоди</button><button data-tab="gift" aria-pressed="false">Подарунки</button></div>
  <main>
   <div id="tLots">
    <div class="tools"><input id="q" placeholder="Пошук: бренд, модель, №" type="search"><button class="pri" id="new">+ Новий лот</button></div>
@@ -116,6 +120,12 @@ details[open]>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
    <h4>Новий промокод</h4>
    <div class="prm" style="border:0"><input id="pCode" placeholder="КОД" style="text-transform:uppercase"><input id="pPct" type="number" min="1" max="90" placeholder="%" inputmode="numeric"><button class="pri" id="pAdd">+</button></div>
    <p class="err" id="pErr"></p>
+  </div>
+  <div id="tGift" class="hide">
+   <p class="note">Покупець обирає подарунок під час оформлення, якщо сума замовлення (зі знижкою) не менша за поріг. Вибір приходить у Telegram, лист і таблицю.</p>
+   <label style="max-width:220px;margin:12px 0">Поріг, ₴<input id="gMin" type="number" inputmode="numeric" min="0"></label>
+   <div id="glist"></div>
+   <button class="pri" id="gAdd">+ Новий подарунок</button>
   </div>
  </main>
  <div class="bar"><span class="msg" id="msg">Змін немає</span><button id="undo" disabled>Скасувати</button><button class="pri" id="save" disabled>Зберегти на сайт</button></div>
@@ -137,7 +147,7 @@ details[open]>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
   <div id="phWrap">
    <div class="phs" id="phs"></div>
    <label class="ck" style="margin-top:10px"><input type="checkbox" id="fWhite" checked> Фото на білому фоні: вирівняти фон до чисто-білого</label>
-   <label class="ck" id="kitL"><input type="checkbox" id="fKit"> <span id="kitT">Додати фото комплекту Versace (коробка, футляр, сертифікат)</span></label>
+   <label id="kitL" style="margin-top:10px">Фото комплекту (додаються в кінець галереї)<select id="fKit"><option value="">Без фото комплекту</option><option value="versace">Versace: коробка, футляр, сертифікат</option><option value="prada">Prada: коробка, футляр, сертифікат</option><option value="burberry">Burberry: коробка, футляр, конверт</option><option value="gucci-red">Gucci: коробка + червоний футляр і мішечок</option><option value="gucci-green">Gucci: коробка + зелений футляр і мішечок</option><option value="coach">Coach: конверт, лист, картки</option></select></label>
   </div>
   <p class="note hide" id="phOld">Фото цього лота з основного набору. Щоб замінити, надішліть нові фото Claude.</p>
   <h4>Опис</h4>
@@ -154,7 +164,7 @@ details[open]>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
  </div>
  <div class="bar"><span class="msg">Зміни збережуться на сайт кнопкою «Зберегти на сайт»</span><button class="pri" id="edOk">Готово</button></div>
 </section>
-<input type="file" id="file" accept="image/*" multiple hidden>
+<input type="file" id="file" accept="image/*" multiple hidden><input type="file" id="gfile" accept="image/*" multiple hidden>
 
 <script src="../data/lotpage.js"></script>
 <script>
@@ -227,7 +237,7 @@ function show(id){['vSetup','vLogin','vApp'].forEach(x=>$(x).classList.toggle('h
 $('out').onclick=()=>{if(dirty()&&!confirm('Є незбережені зміни. Вийти без збереження?'))return;S=null;location.reload()};
 
 /* ---------------- data ---------------- */
-let LOTS=[],LOTS0='',SHA0=null,PR={h:{},codes:[]},PR0='[]',IMG={}; // IMG: path -> base64 (pending)
+let LOTS=[],LOTS0='',SHA0=null,PR={h:{},codes:[]},PR0='[]',IMG={},GF={min:1000,items:[]},GF0=''; // IMG: path -> base64 (pending)
 const parseJS=(t,v)=>{const i=t.indexOf('{'),j=t.lastIndexOf('}');return JSON.parse(t.slice(i,j+1))};
 async function load(){busy('Завантажую лоти…');
  const f=await readFile('data/lots.js');if(!f)throw new Error('на сайті немає файлу data/lots.js (спершу треба викласти новий сайт)');
@@ -235,34 +245,37 @@ async function load(){busy('Завантажую лоти…');
  const p=await readFile('data/promos.js');const pj=p?parseJS(p.text):{h:{},enc:null};PR={h:pj.h||{},codes:[]};
  if(pj.enc&&S.key){try{PR.codes=JSON.parse(await dec(S.key,pj.enc))}catch(e){PR.codes=[]}}
  if(!PR.codes.length)PR.codes=Object.entries(PR.h).map(([h,p])=>({code:+h===fnv('KYIVLOT7')?'KYIVLOT7':'',h:+h,pct:+p}));
- PR0=JSON.stringify(PR.codes);busy();drawCats();drawList();drawPromo();upd()}
+ PR0=JSON.stringify(PR.codes);
+ const g=await readFile('data/gifts.js');GF=g?parseJS(g.text):{min:1000,items:[]};GF.items=GF.items||[];GF0=JSON.stringify(GF);
+ busy();drawCats();drawList();drawPromo();drawGifts();upd()}
 async function promosJS(){const h={};PR.codes.forEach(c=>h[c.h??fnv(c.code)]=+c.pct);const e=S.key?await enc(S.key,JSON.stringify(PR.codes)):null;
  return 'window.KLP='+JSON.stringify({h,enc:e})+';\n'}
-const dirty=()=>JSON.stringify(LOTS)!==LOTS0||JSON.stringify(PR.codes)!==PR0;
+const dirty=()=>JSON.stringify(LOTS)!==LOTS0||JSON.stringify(PR.codes)!==PR0||JSON.stringify(GF)!==GF0;
 function changes(){const a=JSON.parse(LOTS0),n=[];const byId=new Map(a.map(l=>[l._k||l.id,l]));
  let ch=0,add=0,del=0;LOTS.forEach(l=>{const o=a.find(x=>x.id===l.id&&!l._new);if(!o)add++;else if(JSON.stringify(o)!==JSON.stringify(l))ch++});
  del=a.filter(o=>!LOTS.some(l=>l.id===o.id&&!l._new)).length;
- if(add)n.push(`нових: ${add}`);if(ch)n.push(`змінено: ${ch}`);if(del)n.push(`видалено: ${del}`);if(JSON.stringify(PR.codes)!==PR0)n.push('промокоди');return n}
+ if(add)n.push(`нових: ${add}`);if(ch)n.push(`змінено: ${ch}`);if(del)n.push(`видалено: ${del}`);if(JSON.stringify(PR.codes)!==PR0)n.push('промокоди');if(GF0&&JSON.stringify(GF)!==GF0)n.push('подарунки');return n}
 function upd(){const c=changes();$('msg').textContent=c.length?'Не збережено: '+c.join(', '):'Змін немає';$('save').disabled=$('undo').disabled=!c.length}
 addEventListener('beforeunload',e=>{if(S&&dirty()){e.preventDefault();e.returnValue=''}});
-$('undo').onclick=()=>{if(!confirm('Скасувати всі незбережені зміни?'))return;LOTS=JSON.parse(LOTS0);PR.codes=JSON.parse(PR0);IMG={};drawList();drawPromo();upd()};
+$('undo').onclick=()=>{if(!confirm('Скасувати всі незбережені зміни?'))return;LOTS=JSON.parse(LOTS0);PR.codes=JSON.parse(PR0);GF=JSON.parse(GF0);IMG={};drawList();drawPromo();drawGifts();upd()};
 $('save').onclick=async()=>{busy('Зберігаю на сайт…');
  try{const cur=await readFile('data/lots.js');
   if(cur&&cur.sha!==SHA0&&!confirm('Лоти змінили з іншого пристрою після того, як Ви відкрили адмінку. Перезаписати їх Вашою версією?')){busy();return}
-  const used=new Set(LOTS.flatMap(l=>l.img||[]));const files=[];
+  const used=new Set([...LOTS.flatMap(l=>l.img||[]),...GF.items.flatMap(g=>g.img||[])]);const files=[];
   for(const [p,b] of Object.entries(IMG))if(used.has(p))files.push({path:p,b64:b});
   // remove images of deleted/removed new-style photos
-  const old=JSON.parse(LOTS0).flatMap(l=>l.img||[]);old.forEach(p=>{if(!used.has(p))files.push({path:p,del:true})});
+  const old=[...JSON.parse(LOTS0).flatMap(l=>l.img||[]),...(GF0?JSON.parse(GF0).items.flatMap(g=>g.img||[]):[])];old.forEach(p=>{if(!used.has(p))files.push({path:p,del:true})});
   const clean=LOTS.map(l=>{const c={...l};delete c._new;return c});
   files.push({path:'data/lots.js',text:'window.KL='+JSON.stringify({lots:clean},null,1)+';\n'});
   if(JSON.stringify(PR.codes)!==PR0)files.push({path:'data/promos.js',text:await promosJS()});
+  if(JSON.stringify(GF)!==GF0)files.push({path:'data/gifts.js',text:'window.KLG='+JSON.stringify(GF,null,1)+';\n'});
   if(window.KLPAGE){ // static SEO pages /lot/ID/ + sitemap: only what changed
    const L0=JSON.parse(LOTS0),A=KLPAGE.pages(L0),B=KLPAGE.pages(clean);
    for(const [p,h] of Object.entries(B))if(A[p]!==h)files.push({path:p,text:h});
    for(const p of Object.keys(A))if(!(p in B))files.push({path:p,del:true});
    const sm=KLPAGE.sitemap(clean);if(sm!==KLPAGE.sitemap(L0))files.push({path:'sitemap.xml',text:sm})}
   const c=changes();await commit(files,'Admin: '+c.join(', '));
-  LOTS=clean;LOTS0=JSON.stringify(LOTS);PR0=JSON.stringify(PR.codes);IMG={};const n=await readFile('data/lots.js');SHA0=n&&n.sha;
+  LOTS=clean;LOTS0=JSON.stringify(LOTS);PR0=JSON.stringify(PR.codes);GF0=JSON.stringify(GF);IMG={};const n=await readFile('data/lots.js');SHA0=n&&n.sha;
   busy();drawList();upd();toast('Збережено. Сайт оновиться приблизно за 1 хвилину.')}
  catch(e){busy();alert('Не вдалося зберегти: '+e.message)}};
 
@@ -290,7 +303,7 @@ function openEd(i,lot,noPush){EI=i;E=JSON.parse(JSON.stringify(lot||LOTS[i]));$(
  F('fId').value=E.id;F('fCat').value=E.cat;F('fB').value=E.b||'';F('fName').value=E.name||'';F('fC').value=E.c||'';F('fO').value=E.o||'';F('fQ').value=E.q??'';
  F('fFrom').checked=!!E.from;F('fSt').value=E.sold?'sold':(E.st||'');F('fHide').checked=!!E.hide;F('fDesc').value=E.desc||'';
  F('fRuN').value=E.ru?.name||'';F('fRuD').value=E.ru?.desc||'';F('fEnN').value=E.en?.name||'';F('fEnD').value=E.en?.desc||'';
- F('fWhite').checked=E.white!==false;F('fKit').checked=!!E.kit;
+ F('fWhite').checked=E.white!==false;F('fKit').value=E.kit===true?(E.cat=='bags'?'coach':'versace'):(E.kit||'');
  const isOld=!E.img&&E.p;$('phWrap').classList.toggle('hide',!!isOld);$('phOld').classList.toggle('hide',!isOld);
  drawSpecs();drawPh();$('ed').classList.add('on');$('ed').scrollTop=0;if(!noPush)history.pushState({ed:1},'')}
 function readEd(){const n=v=>v===''?'':+v;E.id=+F('fId').value;E.cat=F('fCat').value;E.b=F('fB').value.trim();E.name=F('fName').value.trim();E.c=+F('fC').value||0;E.o=+F('fO').value||0;
@@ -299,11 +312,11 @@ function readEd(){const n=v=>v===''?'':+v;E.id=+F('fId').value;E.cat=F('fCat').v
  E.specs=[...document.querySelectorAll('#specs .sr')].map(r=>[r.children[0].value.trim(),r.children[1].value.trim()]).filter(r=>r[0]||r[1]);
  const ru={name:F('fRuN').value.trim(),desc:F('fRuD').value.trim()},en={name:F('fEnN').value.trim(),desc:F('fEnD').value.trim()};
  if(ru.name||ru.desc)E.ru=ru;else delete E.ru;if(en.name||en.desc)E.en=en;else delete E.en;
- if(E.img){if(F('fWhite').checked)delete E.white;else E.white=false;if(F('fKit').checked)E.kit=true;else delete E.kit}}
+ if(E.img){if(F('fWhite').checked)delete E.white;else E.white=false;const kv=F('fKit').value,kd=E.cat=='bags'?'coach':'versace';if(kv)E.kit=(E.kit===true&&kv===kd)?true:kv;else delete E.kit}}
 function drawSpecs(){$('specs').innerHTML=(E.specs||[]).map(([k,v])=>`<div class="sr"><input value="${esc(k)}" placeholder="Назва"><input value="${esc(v)}" placeholder="Значення"><button data-rm aria-label="Видалити">×</button></div>`).join('')}
 $('specs').onclick=e=>{if(e.target.closest('[data-rm]'))e.target.closest('.sr').remove()};
 $('addSpec').onclick=()=>{readEd();E.specs.push(['','']);drawSpecs();const r=$('specs').lastElementChild;r&&r.children[0].focus()};
-function drawPh(){const a=E.img||[];$('kitL').classList.toggle('hide',E.cat!='glasses'&&E.cat!='bags');$('kitT').textContent=E.cat=='bags'?'Додати фото комплекту Coach (конверт, лист, картки)':'Додати фото комплекту Versace (коробка, футляр, сертифікат)';
+function drawPh(){const a=E.img||[];$('kitL').classList.toggle('hide',E.cat!='glasses'&&E.cat!='bags');
  $('phs').innerHTML=a.map((p,i)=>`<div class="ph">${i?'':'<i>ГОЛОВНЕ</i>'}<img src="${esc(IMG[p]?'data:image/jpeg;base64,'+IMG[p]:'../'+p)}" alt=""><div class="b"><button data-mv="${i}" data-d="-1" aria-label="Ліворуч">←</button><button data-dl="${i}" aria-label="Видалити">×</button><button data-mv="${i}" data-d="1" aria-label="Праворуч">→</button></div></div>`).join('')+`<div class="addph" id="addPh">+ Додати фото<br>(камера або галерея)</div>`;
  $('addPh').onclick=()=>$('file').click()}
 $('phs').onclick=e=>{const m=e.target.closest('[data-mv]'),d=e.target.closest('[data-dl]');if(!m&&!d)return;readEd();const a=E.img;
@@ -327,9 +340,9 @@ addEventListener('popstate',()=>{if($('ed').classList.contains('on')){readEd();c
  if(changed&&confirm('Застосувати зміни в цьому лоті?')){if(closeEd(true)===false)history.pushState({ed:1},'')}else closeEd(false)}});
 $('edDel').onclick=()=>{if(!confirm(`Видалити лот № ${E.id} «${E.b} ${E.name}»? Якщо його просто продано, краще поставити статус «Продано».`))return;LOTS.splice(EI,1);EI=-2;$('ed').classList.remove('on');history.back();drawCats();drawList();upd()};
 $('edDup').onclick=()=>{readEd();const c=JSON.parse(JSON.stringify(E));c.id=nextId(c.cat);delete c.img;delete c.p;delete c.n;delete c.sold;delete c.q;delete c.st;c.hide=true;
- if(LOTS[EI]&&LOTS[EI].p&&OLDKIT.has(LOTS[EI].p))c.kit=true;c.img=[];openEd(-1,c,true);toast('Копія: додайте фото і зніміть «Чернетку»')};
+ if(LOTS[EI]&&LOTS[EI].p)c.kit=OLDKIT.has(LOTS[EI].p)?'versace':(['g4','g6'].includes(LOTS[EI].p)?'prada':undefined);if(!c.kit)delete c.kit;c.img=[];openEd(-1,c,true);toast('Копія: додайте фото і зніміть «Чернетку»')};
 const OLDKIT=new Set(['g1','g2','g3','g5','g7','g8','g9','g10','g11','g12','g13']);
-$('new').onclick=()=>{const c=cat=='all'?'glasses':cat;openEd(-1,{id:nextId(c),cat:c,b:c=='glasses'?'Versace':'',name:'',c:c=='glasses'?1399:0,o:c=='glasses'?3999:0,from:false,sold:false,desc:'',specs:JSON.parse(JSON.stringify(TPL[c]||[])),img:[],kit:c=='glasses'||c=='bags'})};
+$('new').onclick=()=>{const c=cat=='all'?'glasses':cat;openEd(-1,{id:nextId(c),cat:c,b:c=='glasses'?'Versace':'',name:'',c:c=='glasses'?1399:0,o:c=='glasses'?3999:0,from:false,sold:false,desc:'',specs:JSON.parse(JSON.stringify(TPL[c]||[])),img:[],...(c=='glasses'?{kit:'versace'}:c=='bags'?{kit:'coach'}:{})})};
 
 /* ---------------- photos ---------------- */
 async function processImg(file,white){let bmp;try{bmp=await createImageBitmap(file,{imageOrientation:'from-image'})}catch(e){
@@ -351,7 +364,36 @@ $('plist').onclick=e=>{const b=e.target.closest('[data-pd]');if(!b)return;const 
 $('pAdd').onclick=()=>{const code=$('pCode').value.trim().toUpperCase().replace(/\s/g,''),pct=+$('pPct').value;$('pErr').textContent='';
  if(!/^[A-ZА-ЯІЇЄҐ0-9_-]{3,30}$/.test(code))return $('pErr').textContent='Код: 3–30 літер або цифр, без пробілів.';if(!(pct>=1&&pct<=90))return $('pErr').textContent='Знижка від 1 до 90 %.';
  const h=fnv(code);PR.codes=PR.codes.filter(c=>(c.h??fnv(c.code))!==h);PR.codes.push({code,h,pct});$('pCode').value='';$('pPct').value='';drawPromo();upd()};
-document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tLots').classList.toggle('hide',b.dataset.tab!='lots');$('tPromo').classList.toggle('hide',b.dataset.tab!='promo')};
+document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('tLots').classList.toggle('hide',b.dataset.tab!='lots');$('tPromo').classList.toggle('hide',b.dataset.tab!='promo');$('tGift').classList.toggle('hide',b.dataset.tab!='gift')};
+
+/* ---------------- gifts ---------------- */
+const gsrc=p=>IMG[p]?'data:image/jpeg;base64,'+IMG[p]:'../'+p;
+function drawGifts(){$('gMin').value=GF.min;
+ $('glist').innerHTML=GF.items.length?GF.items.map((g,i)=>`<div class="gf${g.off?' off':''}" data-g="${i}">
+  <div class="gtop"><b>${esc(g.name||'Новий подарунок')}</b>${g.q===0?'<span class="chip sold">закінчився</span>':''}<label class="ck" style="font-size:13px"><input type="checkbox" data-gk="on" ${g.off?'':'checked'}> показувати</label></div>
+  <div class="g2"><label>Назва (українською)<input data-gk="name" value="${esc(g.name||'')}"></label><label>Кількість<input data-gk="q" type="number" inputmode="numeric" placeholder="—" value="${g.q??''}"></label></div>
+  <div class="g2"><label>Назва RU<input data-gk="ru" value="${esc(g.ru||'')}"></label><label>Name EN<input data-gk="en" value="${esc(g.en||'')}"></label></div>
+  <div class="phs">${(g.img||[]).map((p,j)=>`<div class="ph">${j?'':'<i>ГОЛОВНЕ</i>'}<img src="${esc(gsrc(p))}" alt=""><div class="b"><button data-gmv="${j}" data-d="-1" aria-label="Ліворуч">←</button><button data-gdl="${j}" aria-label="Видалити">×</button><button data-gmv="${j}" data-d="1" aria-label="Праворуч">→</button></div></div>`).join('')}<div class="addph" data-gph>+ Фото</div></div>
+  <button class="dng" data-gdel style="align-self:flex-start">Видалити подарунок</button></div>`).join(''):'<p class="note">Подарунків немає.</p>'}
+$('gMin').oninput=()=>{GF.min=Math.max(0,+$('gMin').value||0);upd()};
+$('glist').oninput=e=>{const k=e.target.dataset.gk,w=e.target.closest('[data-g]');if(!k||!w)return;const g=GF.items[+w.dataset.g],v=e.target.value;
+ if(k=='on'){if(e.target.checked)delete g.off;else g.off=true;w.classList.toggle('off',!!g.off)}
+ else if(k=='q'){if(v.trim()==='')delete g.q;else g.q=Math.max(0,+v||0)}
+ else if(k=='name'){g.name=v.trim();w.querySelector('.gtop b').textContent=g.name||'Новий подарунок'}
+ else{if(v.trim())g[k]=v.trim();else delete g[k]}upd()};
+let GI=-1;
+$('glist').onclick=e=>{const w=e.target.closest('[data-g]');if(!w)return;const i=+w.dataset.g,g=GF.items[i];
+ if(e.target.closest('[data-gph]')){GI=i;$('gfile').click();return}
+ const m=e.target.closest('[data-gmv]'),d=e.target.closest('[data-gdl]');
+ if(m){const a=g.img,x=+m.dataset.gmv,y=x+ +m.dataset.d;if(y<0||y>=a.length)return;[a[x],a[y]]=[a[y],a[x]];drawGifts();upd();return}
+ if(d){g.img.splice(+d.dataset.gdl,1);drawGifts();upd();return}
+ if(e.target.closest('[data-gdel]')){if(!confirm(`Видалити подарунок «${g.name||''}»? Якщо він просто закінчився, поставте кількість 0.`))return;GF.items.splice(i,1);drawGifts();upd()}};
+$('gfile').onchange=async()=>{const fs=[...$('gfile').files];$('gfile').value='';const g=GF.items[GI];if(!fs.length||!g)return;g.img=g.img||[];
+ busy(`Обробка фото 0 / ${fs.length}…`);
+ try{for(let k=0;k<fs.length;k++){busyEl&&(busyEl.textContent=`Обробка фото ${k+1} / ${fs.length}…`);const b=await processImg(fs[k],true);
+   const p=`img/gift-${g.id}-${Math.random().toString(36).slice(2,7)}.jpg`;IMG[p]=b;g.img.push(p)}}
+ catch(err){alert('Не вдалося обробити фото: '+err.message)}busy();drawGifts();upd()};
+$('gAdd').onclick=()=>{GF.items.push({id:'g'+Date.now().toString(36),name:'',img:[]});drawGifts();upd();const l=$('glist').lastElementChild;l&&l.querySelector('[data-gk=name]').focus()};
 
 start();
 })();

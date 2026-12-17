@@ -444,6 +444,946 @@ window.KL={
    ]
   },
   {
+   "id": 114,
+   "cat": "glasses",
+   "b": "Burberry",
+   "name": "Butterfly Black Gradient",
+   "c": 1699,
+   "o": 2999,
+   "from": false,
+   "sold": false,
+   "desc": "Жіночі сонцезахисні окуляри Burberry в оправі «метелик» з чорного ацетату та сірими градієнтними лінзами. Металеві дужки у фірмовій бежевій клітинці Burberry. У комплекті фірмова коробка Burberry, футляр і конверт із карткою: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Метелик"
+    ],
+    [
+     "Колір",
+     "Чорний / бежева клітинка"
+    ],
+    [
+     "Стать",
+     "Жіночі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, конверт із карткою, інформаційна картка"
+    ]
+   ],
+   "img": [
+    "img/114-1.jpg",
+    "img/114-2.jpg",
+    "img/114-3.jpg"
+   ],
+   "ru": {
+    "name": "Butterfly Black Gradient",
+    "desc": "Женские солнцезащитные очки Burberry в оправе «бабочка» из чёрного ацетата с серыми градиентными линзами. Металлические дужки в фирменную бежевую клетку Burberry. В комплекте фирменная коробка Burberry, футляр и конверт с карточкой: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Butterfly Black Gradient",
+    "desc": "Women's Burberry butterfly sunglasses in black acetate with grey gradient lenses. Metal temples in the signature Burberry beige check. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
+   },
+   "kit": "burberry"
+  },
+  {
+   "id": 115,
+   "cat": "glasses",
+   "b": "Burberry",
+   "name": "Oval Beige",
+   "c": 1699,
+   "o": 2999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри Burberry овальної форми в масивній бежевій оправі з рожево-коричневими градієнтними лінзами. На широких дужках монограма TB і рельєфний візерунок. У комплекті фірмова коробка Burberry, футляр і конверт із карткою: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Овальна"
+    ],
+    [
+     "Колір",
+     "Бежевий"
+    ],
+    [
+     "Стать",
+     "Жіночі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, конверт із карткою, інформаційна картка"
+    ]
+   ],
+   "img": [
+    "img/115-1.jpg",
+    "img/115-2.jpg",
+    "img/115-3.jpg"
+   ],
+   "ru": {
+    "name": "Oval Beige",
+    "desc": "Солнцезащитные очки Burberry овальной формы в массивной бежевой оправе с розово-коричневыми градиентными линзами. На широких дужках монограмма TB и рельефный узор. В комплекте фирменная коробка Burberry, футляр и конверт с карточкой: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Oval Beige",
+    "desc": "Oval Burberry sunglasses in a chunky beige frame with pink-brown gradient lenses. Wide temples with the TB monogram and an embossed pattern. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
+   },
+   "kit": "burberry"
+  },
+  {
+   "id": 116,
+   "cat": "glasses",
+   "b": "Burberry",
+   "name": "Oval Black",
+   "c": 1699,
+   "o": 2999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри Burberry овальної форми в масивній чорній оправі з темно-сірими лінзами. На широких дужках золотиста монограма TB і рельєфний візерунок. У комплекті фірмова коробка Burberry, футляр і конверт із карткою: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Овальна"
+    ],
+    [
+     "Колір",
+     "Чорний"
+    ],
+    [
+     "Стать",
+     "Жіночі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, конверт із карткою, інформаційна картка"
+    ]
+   ],
+   "img": [
+    "img/116-1.jpg",
+    "img/116-2.jpg",
+    "img/116-3.jpg"
+   ],
+   "ru": {
+    "name": "Oval Black",
+    "desc": "Солнцезащитные очки Burberry овальной формы в массивной чёрной оправе с тёмно-серыми линзами. На широких дужках золотистая монограмма TB и рельефный узор. В комплекте фирменная коробка Burberry, футляр и конверт с карточкой: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Oval Black",
+    "desc": "Oval Burberry sunglasses in a chunky black frame with dark grey lenses. Wide temples with a gold-tone TB monogram and an embossed pattern. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
+   },
+   "kit": "burberry"
+  },
+  {
+   "id": 117,
+   "cat": "glasses",
+   "b": "Burberry",
+   "name": "Rectangular Black",
+   "c": 1699,
+   "o": 2999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри Burberry прямокутної форми в чорній ацетатній оправі з темно-сірими лінзами. На дужках напис BURBERRY у фірмових кольорах. У комплекті фірмова коробка Burberry, футляр і конверт із карткою: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Прямокутна"
+    ],
+    [
+     "Колір",
+     "Чорний"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, конверт із карткою, інформаційна картка"
+    ]
+   ],
+   "img": [
+    "img/117-1.jpg",
+    "img/117-2.jpg",
+    "img/117-3.jpg"
+   ],
+   "ru": {
+    "name": "Rectangular Black",
+    "desc": "Солнцезащитные очки Burberry прямоугольной формы в чёрной ацетатной оправе с тёмно-серыми линзами. На дужках надпись BURBERRY в фирменных цветах. В комплекте фирменная коробка Burberry, футляр и конверт с карточкой: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Rectangular Black",
+    "desc": "Rectangular Burberry sunglasses in black acetate with dark grey lenses. BURBERRY lettering in the house colours on the temples. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
+   },
+   "kit": "burberry"
+  },
+  {
+   "id": 118,
+   "cat": "glasses",
+   "b": "Burberry",
+   "name": "Rectangular Black Yellow",
+   "c": 1699,
+   "o": 2999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри Burberry прямокутної форми в чорній оправі з жовтими лінзами. На дужках великий жовтий напис BURBERRY. Яскрава модель на літо і для міста. У комплекті фірмова коробка Burberry, футляр і конверт із карткою: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Прямокутна"
+    ],
+    [
+     "Колір",
+     "Чорний / жовті лінзи"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, конверт із карткою, інформаційна картка"
+    ]
+   ],
+   "img": [
+    "img/118-1.jpg",
+    "img/118-2.jpg",
+    "img/118-3.jpg"
+   ],
+   "ru": {
+    "name": "Rectangular Black Yellow",
+    "desc": "Солнцезащитные очки Burberry прямоугольной формы в чёрной оправе с жёлтыми линзами. На дужках крупная жёлтая надпись BURBERRY. Яркая модель на лето и для города. В комплекте фирменная коробка Burberry, футляр и конверт с карточкой: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Rectangular Black Yellow",
+    "desc": "Rectangular Burberry sunglasses in a black frame with yellow lenses and bold yellow BURBERRY lettering on the temples. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
+   },
+   "kit": "burberry"
+  },
+  {
+   "id": 119,
+   "cat": "glasses",
+   "b": "Burberry",
+   "name": "Rectangular Orange",
+   "c": 1699,
+   "o": 2999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри Burberry прямокутної форми в помаранчевій матовій оправі з темно-сірими лінзами. На дужках чорний напис BURBERRY. У комплекті фірмова коробка Burberry, футляр і конверт із карткою: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Прямокутна"
+    ],
+    [
+     "Колір",
+     "Помаранчевий"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, конверт із карткою, інформаційна картка"
+    ]
+   ],
+   "img": [
+    "img/119-1.jpg",
+    "img/119-2.jpg",
+    "img/119-3.jpg"
+   ],
+   "ru": {
+    "name": "Rectangular Orange",
+    "desc": "Солнцезащитные очки Burberry прямоугольной формы в оранжевой матовой оправе с тёмно-серыми линзами. На дужках чёрная надпись BURBERRY. В комплекте фирменная коробка Burberry, футляр и конверт с карточкой: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Rectangular Orange",
+    "desc": "Rectangular Burberry sunglasses in a matte orange frame with dark grey lenses and black BURBERRY lettering on the temples. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
+   },
+   "kit": "burberry"
+  },
+  {
+   "id": 120,
+   "cat": "glasses",
+   "b": "Burberry",
+   "name": "Shield Logo Black",
+   "c": 1699,
+   "o": 2999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри-маска Burberry з суцільною золотисто-коричневою лінзою, на якій великий напис BURBERRY. Чорні дужки з логотипом. Сміливий спортивний стиль. У комплекті фірмова коробка Burberry, футляр і конверт із карткою: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Маска / щиток"
+    ],
+    [
+     "Колір",
+     "Чорний / золотисто-коричнева лінза"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, конверт із карткою, інформаційна картка"
+    ]
+   ],
+   "img": [
+    "img/120-1.jpg",
+    "img/120-2.jpg",
+    "img/120-3.jpg"
+   ],
+   "ru": {
+    "name": "Shield Logo Black",
+    "desc": "Солнцезащитные очки-маска Burberry со сплошной золотисто-коричневой линзой с крупной надписью BURBERRY. Чёрные дужки с логотипом. Смелый спортивный стиль. В комплекте фирменная коробка Burberry, футляр и конверт с карточкой: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Shield Logo Black",
+    "desc": "Burberry shield sunglasses with a single gold-brown lens printed with a large BURBERRY logo. Black temples with the logo. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
+   },
+   "kit": "burberry"
+  },
+  {
+   "id": 121,
+   "cat": "glasses",
+   "b": "Burberry",
+   "name": "Shield Logo White",
+   "c": 1699,
+   "o": 2999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри-маска Burberry з суцільною сірою лінзою, на якій великий напис BURBERRY. Білі дужки з логотипом. Помітна модель у спортивному стилі. У комплекті фірмова коробка Burberry, футляр і конверт із карткою: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Маска / щиток"
+    ],
+    [
+     "Колір",
+     "Білий / сіра лінза"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, конверт із карткою, інформаційна картка"
+    ]
+   ],
+   "img": [
+    "img/121-1.jpg",
+    "img/121-2.jpg",
+    "img/121-3.jpg"
+   ],
+   "ru": {
+    "name": "Shield Logo White",
+    "desc": "Солнцезащитные очки-маска Burberry со сплошной серой линзой с крупной надписью BURBERRY. Белые дужки с логотипом. Заметная модель в спортивном стиле. В комплекте фирменная коробка Burberry, футляр и конверт с карточкой: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Shield Logo White",
+    "desc": "Burberry shield sunglasses with a single grey lens printed with a large BURBERRY logo. White temples with the logo. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
+   },
+   "kit": "burberry"
+  },
+  {
+   "id": 122,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Aviator Gold GG Monogram",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри-авіатори Gucci в золотистій металевій оправі з подвійним містком. Сірі градієнтні лінзи з монограмою GG. Чорні наконечники дужок. У комплекті фірмова коробка Gucci, зелений оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Авіатор"
+    ],
+    [
+     "Колір",
+     "Золотистий / сірі лінзи з GG"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/122-1.jpg",
+    "img/122-2.jpg",
+    "img/122-3.jpg"
+   ],
+   "ru": {
+    "name": "Aviator Gold GG Monogram",
+    "desc": "Солнцезащитные очки-авиаторы Gucci в золотистой металлической оправе с двойным мостом. Серые градиентные линзы с монограммой GG. Чёрные наконечники дужек. В комплекте фирменная коробка Gucci, зелёный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Aviator Gold GG Monogram",
+    "desc": "Gucci aviator sunglasses in a gold-tone metal frame with a double bridge. Grey gradient lenses printed with the GG monogram, black temple tips. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-green"
+  },
+  {
+   "id": 123,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Navigator Aviator Metal",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри Gucci у формі «навігатор» з металевою оправою кольору графіт і подвійним містком. Класичні зелені лінзи, чорні дужки з логотипом. У комплекті фірмова коробка Gucci, зелений оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Авіатор (навігатор)"
+    ],
+    [
+     "Колір",
+     "Сріблясто-сірий / зелені лінзи"
+    ],
+    [
+     "Стать",
+     "Чоловічі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/123-1.jpg",
+    "img/123-2.jpg",
+    "img/123-3.jpg"
+   ],
+   "ru": {
+    "name": "Navigator Aviator Metal",
+    "desc": "Солнцезащитные очки Gucci в форме «навигатор» с металлической оправой цвета графит и двойным мостом. Классические зелёные линзы, чёрные дужки с логотипом. В комплекте фирменная коробка Gucci, зелёный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Navigator Aviator Metal",
+    "desc": "Gucci navigator sunglasses in a gunmetal frame with a double bridge, classic green lenses and black temples with the logo. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-green"
+  },
+  {
+   "id": 124,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Rectangular Black Web Temples",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри Gucci прямокутної форми в чорній оправі з темно-сірими лінзами. Дужки у фірмову зелено-червону смугу Web з написом GUCCI. У комплекті фірмова коробка Gucci, зелений оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Прямокутна"
+    ],
+    [
+     "Колір",
+     "Чорний / зелено-червоні дужки"
+    ],
+    [
+     "Стать",
+     "Чоловічі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/124-1.jpg",
+    "img/124-2.jpg",
+    "img/124-3.jpg"
+   ],
+   "ru": {
+    "name": "Rectangular Black Web Temples",
+    "desc": "Солнцезащитные очки Gucci прямоугольной формы в чёрной оправе с тёмно-серыми линзами. Дужки в фирменную зелёно-красную полосу Web с надписью GUCCI. В комплекте фирменная коробка Gucci, зелёный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Rectangular Black Web Temples",
+    "desc": "Rectangular Gucci sunglasses in black with dark grey lenses. Temples in the signature green-red Web stripe with GUCCI lettering. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-green"
+  },
+  {
+   "id": 125,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Rectangular Tortoiseshell Havana",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри Gucci прямокутної форми в черепаховій оправі «гавана» з темно-сірими лінзами. На дужках золотиста планка з написом GUCCI. У комплекті фірмова коробка Gucci, зелений оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Прямокутна"
+    ],
+    [
+     "Колір",
+     "Черепаховий (гавана)"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/125-1.jpg",
+    "img/125-2.jpg",
+    "img/125-3.jpg"
+   ],
+   "ru": {
+    "name": "Rectangular Tortoiseshell Havana",
+    "desc": "Солнцезащитные очки Gucci прямоугольной формы в черепаховой оправе «гавана» с тёмно-серыми линзами. На дужках золотистая планка с надписью GUCCI. В комплекте фирменная коробка Gucci, зелёный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Rectangular Tortoiseshell Havana",
+    "desc": "Rectangular Gucci sunglasses in havana tortoiseshell with dark grey lenses and a gold-tone GUCCI plaque on the temples. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-green"
+  },
+  {
+   "id": 126,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Oversized Square Black Gold Interlocking G Logo",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Жіночі сонцезахисні окуляри Gucci великої квадратної форми в чорній оправі з сірими градієнтними лінзами. На дужках золотистий логотип із переплетених літер G. У комплекті фірмова коробка Gucci, зелений оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Квадратна оверсайз"
+    ],
+    [
+     "Колір",
+     "Чорний / золотистий логотип"
+    ],
+    [
+     "Стать",
+     "Жіночі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/126-1.jpg",
+    "img/126-2.jpg",
+    "img/126-3.jpg"
+   ],
+   "ru": {
+    "name": "Oversized Square Black Gold Interlocking G Logo",
+    "desc": "Женские солнцезащитные очки Gucci большой квадратной формы в чёрной оправе с серыми градиентными линзами. На дужках золотистый логотип из переплетённых букв G. В комплекте фирменная коробка Gucci, зелёный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Oversized Square Black Gold Interlocking G Logo",
+    "desc": "Women's oversized square Gucci sunglasses in black with grey gradient lenses and the gold-tone Interlocking G logo on the temples. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-green"
+  },
+  {
+   "id": 127,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Oversized Square Black Metal Bridge",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Жіночі сонцезахисні окуляри Gucci великої шестикутної форми в чорній оправі з сірими градієнтними лінзами. На дужках золотиста деталь у вигляді кінського трензеля (Horsebit). У комплекті фірмова коробка Gucci, зелений оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Квадратна оверсайз (шестикутна)"
+    ],
+    [
+     "Колір",
+     "Чорний / золотисті деталі"
+    ],
+    [
+     "Стать",
+     "Жіночі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/127-1.jpg",
+    "img/127-2.jpg",
+    "img/127-3.jpg"
+   ],
+   "ru": {
+    "name": "Oversized Square Black Metal Bridge",
+    "desc": "Женские солнцезащитные очки Gucci большой шестиугольной формы в чёрной оправе с серыми градиентными линзами. На дужках золотистая деталь в виде конского трензеля (Horsebit). В комплекте фирменная коробка Gucci, зелёный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Oversized Square Black Metal Bridge",
+    "desc": "Women's oversized hexagonal Gucci sunglasses in black with grey gradient lenses and a gold-tone Horsebit detail on the temples. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-green"
+  },
+  {
+   "id": 128,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Round Optical Gold Black",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Окуляри Gucci круглої форми з тонкою золотистою металевою оправою та прозорими лінзами. Чорні дужки з написом GUCCI. Оправу можна використати під лінзи з діоптріями. У комплекті фірмова коробка Gucci, зелений оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Іміджеві (прозорі лінзи)"
+    ],
+    [
+     "Форма оправи",
+     "Кругла"
+    ],
+    [
+     "Колір",
+     "Золотистий / чорний"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/128-1.jpg",
+    "img/128-2.jpg",
+    "img/128-3.jpg"
+   ],
+   "ru": {
+    "name": "Round Optical Gold Black",
+    "desc": "Очки Gucci круглой формы с тонкой золотистой металлической оправой и прозрачными линзами. Чёрные дужки с надписью GUCCI. Оправу можно использовать под линзы с диоптриями. В комплекте фирменная коробка Gucci, зелёный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Round Optical Gold Black",
+    "desc": "Round Gucci glasses with a thin gold-tone metal frame and clear lenses. Black temples with GUCCI lettering. The frame can be fitted with prescription lenses. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-green"
+  },
+  {
+   "id": 129,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Geometric Rimless Gold Optical",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Жіночі окуляри Gucci великої геометричної форми в тонкій золотистій оправі з прозорими лінзами. На лінзі логотип GG, наконечники дужок м'ятного кольору. Оправу можна використати під лінзи з діоптріями. У комплекті фірмова коробка Gucci, червоний оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Іміджеві (прозорі лінзи)"
+    ],
+    [
+     "Форма оправи",
+     "Геометрична оверсайз"
+    ],
+    [
+     "Колір",
+     "Золотистий / м'ятні наконечники"
+    ],
+    [
+     "Стать",
+     "Жіночі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/129-1.jpg",
+    "img/129-2.jpg",
+    "img/129-3.jpg"
+   ],
+   "ru": {
+    "name": "Geometric Rimless Gold Optical",
+    "desc": "Женские очки Gucci большой геометрической формы в тонкой золотистой оправе с прозрачными линзами. На линзе логотип GG, наконечники дужек мятного цвета. Оправу можно использовать под линзы с диоптриями. В комплекте фирменная коробка Gucci, красный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Geometric Rimless Gold Optical",
+    "desc": "Women's oversized geometric Gucci glasses in a thin gold-tone frame with clear lenses, a GG logo on the lens and mint temple tips. The frame can be fitted with prescription lenses. Comes with a Gucci box, red velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-red"
+  },
+  {
+   "id": 130,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Oversized Square Tortoiseshell Havana",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Жіночі сонцезахисні окуляри Gucci великої квадратної форми в черепаховій оправі «гавана» з коричневими градієнтними лінзами. На дужках великий золотистий напис GUCCI. У комплекті фірмова коробка Gucci, червоний оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Квадратна оверсайз"
+    ],
+    [
+     "Колір",
+     "Черепаховий (гавана)"
+    ],
+    [
+     "Стать",
+     "Жіночі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/130-1.jpg",
+    "img/130-2.jpg",
+    "img/130-3.jpg"
+   ],
+   "ru": {
+    "name": "Oversized Square Tortoiseshell Havana",
+    "desc": "Женские солнцезащитные очки Gucci большой квадратной формы в черепаховой оправе «гавана» с коричневыми градиентными линзами. На дужках крупная золотистая надпись GUCCI. В комплекте фирменная коробка Gucci, красный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Oversized Square Tortoiseshell Havana",
+    "desc": "Women's oversized square Gucci sunglasses in havana tortoiseshell with brown gradient lenses and large gold-tone GUCCI lettering on the temples. Comes with a Gucci box, red velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-red"
+  },
+  {
+   "id": 131,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Rimless Rectangular Green Gradient",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри Gucci прямокутної форми без оправи із зеленими градієнтними лінзами. Золотистий місток і кріплення з логотипом GG, дужки черепахового кольору. У комплекті фірмова коробка Gucci, червоний оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Прямокутна, без оправи"
+    ],
+    [
+     "Колір",
+     "Золотистий / черепахові дужки"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/131-1.jpg",
+    "img/131-2.jpg",
+    "img/131-3.jpg"
+   ],
+   "ru": {
+    "name": "Rimless Rectangular Green Gradient",
+    "desc": "Солнцезащитные очки Gucci прямоугольной формы без оправы с зелёными градиентными линзами. Золотистый мост и крепления с логотипом GG, дужки черепахового цвета. В комплекте фирменная коробка Gucci, красный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Rimless Rectangular Green Gradient",
+    "desc": "Rimless rectangular Gucci sunglasses with green gradient lenses, a gold-tone bridge and GG hinges, tortoiseshell temples. Comes with a Gucci box, red velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-red"
+  },
+  {
+   "id": 132,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Rimless Square Gold Gradient",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Жіночі сонцезахисні окуляри Gucci великої квадратної форми без оправи з сірими градієнтними лінзами. Тонкі золотисті дужки з ажурним кріпленням і логотипом. У комплекті фірмова коробка Gucci, червоний оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Квадратна, без оправи"
+    ],
+    [
+     "Колір",
+     "Золотистий / сірі лінзи"
+    ],
+    [
+     "Стать",
+     "Жіночі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/132-1.jpg",
+    "img/132-2.jpg",
+    "img/132-3.jpg"
+   ],
+   "ru": {
+    "name": "Rimless Square Gold Gradient",
+    "desc": "Женские солнцезащитные очки Gucci большой квадратной формы без оправы с серыми градиентными линзами. Тонкие золотистые дужки с ажурным креплением и логотипом. В комплекте фирменная коробка Gucci, красный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Rimless Square Gold Gradient",
+    "desc": "Women's oversized rimless square Gucci sunglasses with grey gradient lenses and thin gold-tone temples with an open-work hinge and logo. Comes with a Gucci box, red velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-red"
+  },
+  {
+   "id": 133,
+   "cat": "glasses",
+   "b": "Gucci",
+   "name": "Square Black Gold GUCCI Logo",
+   "c": 2499,
+   "o": 4999,
+   "from": false,
+   "sold": false,
+   "desc": "Жіночі сонцезахисні окуляри Gucci великої квадратної форми в чорній оправі з сірими градієнтними лінзами. На дужках великий золотистий напис GUCCI. У комплекті фірмова коробка Gucci, червоний оксамитовий футляр, мішечок, серветка та сертифікат: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Квадратна оверсайз"
+    ],
+    [
+     "Колір",
+     "Чорний / золотистий напис"
+    ],
+    [
+     "Стать",
+     "Жіночі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, оксамитовий футляр, мішечок, серветка, сертифікат, буклети"
+    ]
+   ],
+   "img": [
+    "img/133-1.jpg",
+    "img/133-2.jpg",
+    "img/133-3.jpg"
+   ],
+   "ru": {
+    "name": "Square Black Gold GUCCI Logo",
+    "desc": "Женские солнцезащитные очки Gucci большой квадратной формы в чёрной оправе с серыми градиентными линзами. На дужках крупная золотистая надпись GUCCI. В комплекте фирменная коробка Gucci, красный бархатный футляр, мешочек, салфетка и сертификат: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Square Black Gold GUCCI Logo",
+    "desc": "Women's oversized square Gucci sunglasses in black with grey gradient lenses and large gold-tone GUCCI lettering on the temples. Comes with a Gucci box, red velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
+   },
+   "kit": "gucci-red"
+  },
+  {
    "id": 201,
    "p": "w4",
    "n": 4,
@@ -1197,8 +2137,8 @@ window.KL={
     ]
    ],
    "img": [
-    "img/314-1.jpg",
     "img/314-2.jpg",
+    "img/314-1.jpg",
     "img/314-3.jpg",
     "img/314-4.jpg"
    ],
