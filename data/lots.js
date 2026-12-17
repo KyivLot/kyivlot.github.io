@@ -33,7 +33,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 8
   },
   {
    "id": 102,
@@ -64,7 +65,9 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 2,
+   "st": "few"
   },
   {
    "id": 103,
@@ -95,7 +98,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 5
   },
   {
    "id": 104,
@@ -107,7 +111,7 @@ window.KL={
    "c": 1399,
    "o": 3999,
    "from": false,
-   "sold": false,
+   "sold": true,
    "desc": "Сонцезахисні окуляри Prada Symbole: масивна біла оправа, чорні дужки та сірі лінзи. Помітна модель у сучасному стилі Prada, яка стане акцентом образу. У комплекті фірмова коробка Prada, футляр, сертифікат та інструкція з використання: фото комплекту в галереї.",
    "specs": [
     [
@@ -153,7 +157,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 1
   },
   {
    "id": 106,
@@ -188,7 +193,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 4
   },
   {
    "id": 107,
@@ -219,7 +225,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 2
   },
   {
    "id": 108,
@@ -231,7 +238,7 @@ window.KL={
    "c": 1399,
    "o": 3999,
    "from": false,
-   "sold": false,
+   "sold": true,
    "desc": "Сонцезахисні окуляри Versace великої прямокутної форми: черепахова оправа, сірі лінзи, золотисті вставки на скронях. Класична модель, що пасує до більшості образів. У комплекті фірмова коробка Versace, футляр, сертифікат та інструкція з використання: фото комплекту в галереї.",
    "specs": [
     [
@@ -289,7 +296,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 3
   },
   {
    "id": 110,
@@ -328,7 +336,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 4
   },
   {
    "id": 111,
@@ -367,7 +376,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 4
   },
   {
    "id": 112,
@@ -402,7 +412,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 6
   },
   {
    "id": 113,
@@ -441,7 +452,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 7
   },
   {
    "id": 114,
@@ -488,7 +500,8 @@ window.KL={
     "name": "Butterfly Black Gradient",
     "desc": "Women's Burberry butterfly sunglasses in black acetate with grey gradient lenses. Metal temples in the signature Burberry beige check. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
-   "kit": "burberry"
+   "kit": "burberry",
+   "q": 5
   },
   {
    "id": 115,
@@ -535,7 +548,8 @@ window.KL={
     "name": "Oval Beige",
     "desc": "Oval Burberry sunglasses in a chunky beige frame with pink-brown gradient lenses. Wide temples with the TB monogram and an embossed pattern. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
-   "kit": "burberry"
+   "kit": "burberry",
+   "q": 9
   },
   {
    "id": 116,
@@ -582,7 +596,8 @@ window.KL={
     "name": "Oval Black",
     "desc": "Oval Burberry sunglasses in a chunky black frame with dark grey lenses. Wide temples with a gold-tone TB monogram and an embossed pattern. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
-   "kit": "burberry"
+   "kit": "burberry",
+   "q": 5
   },
   {
    "id": 117,
@@ -629,7 +644,8 @@ window.KL={
     "name": "Rectangular Black",
     "desc": "Rectangular Burberry sunglasses in black acetate with dark grey lenses. BURBERRY lettering in the house colours on the temples. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
-   "kit": "burberry"
+   "kit": "burberry",
+   "q": 4
   },
   {
    "id": 118,
@@ -676,7 +692,8 @@ window.KL={
     "name": "Rectangular Black Yellow",
     "desc": "Rectangular Burberry sunglasses in a black frame with yellow lenses and bold yellow BURBERRY lettering on the temples. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
-   "kit": "burberry"
+   "kit": "burberry",
+   "q": 5
   },
   {
    "id": 119,
@@ -723,7 +740,8 @@ window.KL={
     "name": "Rectangular Orange",
     "desc": "Rectangular Burberry sunglasses in a matte orange frame with dark grey lenses and black BURBERRY lettering on the temples. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
-   "kit": "burberry"
+   "kit": "burberry",
+   "q": 4
   },
   {
    "id": 120,
@@ -770,7 +788,8 @@ window.KL={
     "name": "Shield Logo Black",
     "desc": "Burberry shield sunglasses with a single gold-brown lens printed with a large BURBERRY logo. Black temples with the logo. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
-   "kit": "burberry"
+   "kit": "burberry",
+   "q": 8
   },
   {
    "id": 121,
@@ -817,7 +836,8 @@ window.KL={
     "name": "Shield Logo White",
     "desc": "Burberry shield sunglasses with a single grey lens printed with a large BURBERRY logo. White temples with the logo. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
-   "kit": "burberry"
+   "kit": "burberry",
+   "q": 8
   },
   {
    "id": 122,
@@ -864,7 +884,8 @@ window.KL={
     "name": "Aviator Gold GG Monogram",
     "desc": "Gucci aviator sunglasses in a gold-tone metal frame with a double bridge. Grey gradient lenses printed with the GG monogram, black temple tips. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-green"
+   "kit": "gucci-green",
+   "q": 7
   },
   {
    "id": 123,
@@ -911,7 +932,8 @@ window.KL={
     "name": "Navigator Aviator Metal",
     "desc": "Gucci navigator sunglasses in a gunmetal frame with a double bridge, classic green lenses and black temples with the logo. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-green"
+   "kit": "gucci-green",
+   "q": 4
   },
   {
    "id": 124,
@@ -958,7 +980,8 @@ window.KL={
     "name": "Rectangular Black Web Temples",
     "desc": "Rectangular Gucci sunglasses in black with dark grey lenses. Temples in the signature green-red Web stripe with GUCCI lettering. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-green"
+   "kit": "gucci-green",
+   "q": 5
   },
   {
    "id": 125,
@@ -1005,7 +1028,8 @@ window.KL={
     "name": "Rectangular Tortoiseshell Havana",
     "desc": "Rectangular Gucci sunglasses in havana tortoiseshell with dark grey lenses and a gold-tone GUCCI plaque on the temples. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-green"
+   "kit": "gucci-green",
+   "q": 5
   },
   {
    "id": 126,
@@ -1544,7 +1568,8 @@ window.KL={
      "Комплектація",
      "Як на фото"
     ]
-   ]
+   ],
+   "q": 3
   },
   {
    "id": 302,
@@ -1575,7 +1600,8 @@ window.KL={
      "Комплектація",
      "Повний комплект"
     ]
-   ]
+   ],
+   "q": 5
   },
   {
    "id": 303,
@@ -1606,7 +1632,8 @@ window.KL={
      "Стать",
      "Жіноче"
     ]
-   ]
+   ],
+   "q": 3
   },
   {
    "id": 304,
@@ -2189,7 +2216,8 @@ window.KL={
      "Комплектація",
      "Пильовик"
     ]
-   ]
+   ],
+   "q": 1
   },
   {
    "id": 402,
@@ -2220,7 +2248,8 @@ window.KL={
      "Сезон",
      "Всесезонні"
     ]
-   ]
+   ],
+   "q": 1
   },
   {
    "id": 501,
@@ -2251,7 +2280,8 @@ window.KL={
      "Наявність",
      "Велика кількість, опт"
     ]
-   ]
+   ],
+   "q": 15
   },
   {
    "id": 502,
@@ -2282,7 +2312,8 @@ window.KL={
      "Комплектація",
      "Фотоепілятор, зарядний пристрій, захисні окуляри, бритва"
     ]
-   ]
+   ],
+   "q": 2
   },
   {
    "id": 503,
@@ -2309,7 +2340,8 @@ window.KL={
      "Наявність",
      "Велика кількість, опт"
     ]
-   ]
+   ],
+   "q": 20
   },
   {
    "id": 601,
@@ -2360,7 +2392,8 @@ window.KL={
      "Сильно порізаний",
      "600 ₴"
     ]
-   ]
+   ],
+   "q": 13
   }
  ]
 };
