@@ -1544,6 +1544,62 @@ window.KL={
    ]
   },
   {
+   "id": 205,
+   "cat": "watches",
+   "b": "Omega",
+   "name": "Constellation Quartz Two-Tone Rose Gold Diamond Bezel Mother of Pearl Wave Dial",
+   "c": 6999,
+   "o": 10000,
+   "from": false,
+   "sold": false,
+   "q": 1,
+   "img": [
+    "img/205-1.jpg",
+    "img/205-2.jpg",
+    "img/205-3.jpg"
+   ],
+   "kit": "omega",
+   "desc": "Жіночий кварцовий годинник Omega Constellation у двоколірному виконанні: сталь і рожеве золото. Безель з камінцями, перламутровий циферблат із хвилястим візерунком і камінцями-позначками годин. Браслет із фірмовими поперечними ланками Constellation. Повний комплект у дерев'яній коробці Omega, як на фото.",
+   "specs": [
+    [
+     "Тип",
+     "Наручний годинник"
+    ],
+    [
+     "Стать",
+     "Жіночий"
+    ],
+    [
+     "Механізм",
+     "Кварцовий"
+    ],
+    [
+     "Корпус і браслет",
+     "Сталь + рожеве золото (двоколірний)"
+    ],
+    [
+     "Безель",
+     "З камінцями"
+    ],
+    [
+     "Циферблат",
+     "Перламутровий, хвилястий візерунок"
+    ],
+    [
+     "Комплектація",
+     "Дерев'яна коробка Omega, зовнішня коробка, інструкція, картхолдер"
+    ]
+   ],
+   "ru": {
+    "name": "Constellation Quartz Two-Tone Rose Gold Diamond Bezel Mother of Pearl Wave Dial",
+    "desc": "Женские кварцевые часы Omega Constellation в двухцветном исполнении: сталь и розовое золото. Безель с камнями, перламутровый циферблат с волнистым узором и камнями-метками часов. Браслет с фирменными поперечными звеньями Constellation. Полный комплект в деревянной коробке Omega, как на фото."
+   },
+   "en": {
+    "name": "Constellation Quartz Two-Tone Rose Gold Diamond Bezel Mother of Pearl Wave Dial",
+    "desc": "Women's Omega Constellation quartz watch in two-tone steel and rose gold. Stone-set bezel, mother-of-pearl dial with a wave pattern and stone hour markers. Bracelet with the signature Constellation bars. Full set in the wooden Omega box, as shown."
+   }
+  },
+  {
    "id": 301,
    "p": "b1",
    "n": 4,
