@@ -1408,6 +1408,147 @@ window.KL={
    "kit": "gucci-red"
   },
   {
+   "id": 134,
+   "cat": "glasses",
+   "b": "Versace",
+   "name": "Navigator Tortoise Gold Medusa",
+   "c": 1399,
+   "o": 3999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри Versace у формі навігатор: черепахова оправа із золотистою металевою рамкою. Коричневі лінзи, медальйони Medusa на кутах оправи, напис VERSACE на дужках. У комплекті фірмова коробка Versace, футляр, сертифікат та інструкція з використання: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Навігатор"
+    ],
+    [
+     "Колір",
+     "Черепаховий / золотистий"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
+    ]
+   ],
+   "img": [
+    "img/134-1.jpg",
+    "img/134-2.jpg",
+    "img/134-3.jpg"
+   ],
+   "ru": {
+    "name": "Navigator Tortoise Gold Medusa",
+    "desc": "Солнцезащитные очки Versace в форме навигатор: черепаховая оправа с золотистой металлической рамкой. Коричневые линзы, медальоны Medusa по углам оправы, надпись VERSACE на дужках. В комплекте фирменная коробка Versace, футляр, сертификат и инструкция по использованию: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Navigator Tortoise Gold Medusa",
+    "desc": "Versace navigator sunglasses in a tortoiseshell frame with a gold-tone metal rim. Brown lenses, Medusa medallions on the frame corners and VERSACE on the temples. Comes with the original Versace box, case, certificate and instructions: see the kit in the gallery."
+   },
+   "kit": "versace"
+  },
+  {
+   "id": 135,
+   "cat": "glasses",
+   "b": "Versace",
+   "name": "Oversized Square Black Double Medusa",
+   "c": 1399,
+   "o": 3999,
+   "from": false,
+   "sold": false,
+   "desc": "Жіночі сонцезахисні окуляри Versace великої квадратної форми в чорній оправі з темно-сірими лінзами. На дужках подвійні круглі медальйони Medusa золотистого кольору. У комплекті фірмова коробка Versace, футляр, сертифікат та інструкція з використання: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Квадратна оверсайз"
+    ],
+    [
+     "Колір",
+     "Чорний / золотистий"
+    ],
+    [
+     "Стать",
+     "Жіночі"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
+    ]
+   ],
+   "img": [
+    "img/135-1.jpg",
+    "img/135-2.jpg",
+    "img/135-3.jpg"
+   ],
+   "ru": {
+    "name": "Oversized Square Black Double Medusa",
+    "desc": "Женские солнцезащитные очки Versace большой квадратной формы в чёрной оправе с тёмно-серыми линзами. На дужках двойные круглые медальоны Medusa золотистого цвета. В комплекте фирменная коробка Versace, футляр, сертификат и инструкция по использованию: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Oversized Square Black Double Medusa",
+    "desc": "Women's oversized square Versace sunglasses in black with dark grey lenses. Double round gold-tone Medusa medallions on the temples. Comes with the original Versace box, case, certificate and instructions: see the kit in the gallery."
+   },
+   "kit": "versace"
+  },
+  {
+   "id": 136,
+   "cat": "glasses",
+   "b": "Versace",
+   "name": "Pilot Gold Black Bridge Medusa",
+   "c": 1399,
+   "o": 3999,
+   "from": false,
+   "sold": false,
+   "desc": "Сонцезахисні окуляри-пілоти Versace у золотистій металевій оправі з чорною накладкою на переніссі та медальйоном Medusa. Темно-сірі лінзи, на дужках чорні вставки з Medusa. У комплекті фірмова коробка Versace, футляр, сертифікат та інструкція з використання: фото комплекту в галереї.",
+   "specs": [
+    [
+     "Тип",
+     "Сонцезахисні"
+    ],
+    [
+     "Форма оправи",
+     "Авіатор"
+    ],
+    [
+     "Колір",
+     "Золотистий / чорний"
+    ],
+    [
+     "Стать",
+     "Унісекс"
+    ],
+    [
+     "Комплектація",
+     "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
+    ]
+   ],
+   "img": [
+    "img/136-1.jpg",
+    "img/136-2.jpg",
+    "img/136-3.jpg"
+   ],
+   "ru": {
+    "name": "Pilot Gold Black Bridge Medusa",
+    "desc": "Солнцезащитные очки-пилоты Versace в золотистой металлической оправе с чёрной накладкой на переносице и медальоном Medusa. Тёмно-серые линзы, на дужках чёрные вставки с Medusa. В комплекте фирменная коробка Versace, футляр, сертификат и инструкция по использованию: фото комплекта в галерее."
+   },
+   "en": {
+    "name": "Pilot Gold Black Bridge Medusa",
+    "desc": "Versace pilot sunglasses in a gold-tone metal frame with a black bridge plate and Medusa medallion. Dark grey lenses and black Medusa inserts on the temples. Comes with the original Versace box, case, certificate and instructions: see the kit in the gallery."
+   },
+   "kit": "versace"
+  },
+  {
    "id": 201,
    "p": "w4",
    "n": 4,
@@ -1597,6 +1738,148 @@ window.KL={
    "en": {
     "name": "Constellation Quartz Two-Tone Rose Gold Diamond Bezel Mother of Pearl Wave Dial",
     "desc": "Women's Omega Constellation quartz watch in two-tone steel and rose gold. Stone-set bezel, mother-of-pearl dial with a wave pattern and stone hour markers. Bracelet with the signature Constellation bars. Full set in the wooden Omega box, as shown."
+   }
+  },
+  {
+   "id": 206,
+   "cat": "watches",
+   "b": "Movado",
+   "name": "BOLD Black Bracelet Gray Dial Blue Dot & Hands",
+   "c": 4999,
+   "o": 10000,
+   "from": false,
+   "sold": false,
+   "desc": "Годинник Movado BOLD у чорному виконанні: чорний корпус і браслет, сірий циферблат із фірмовою синьою крапкою та синіми стрілками. Браслет із розкладною застібкою Movado BOLD. У фірмовій коробці Movado.",
+   "specs": [
+    [
+     "Тип",
+     "Наручний годинник"
+    ],
+    [
+     "Колекція",
+     "BOLD"
+    ],
+    [
+     "Циферблат",
+     "Сірий, синя крапка і стрілки"
+    ],
+    [
+     "Браслет",
+     "Чорний металевий, розкладна застібка"
+    ],
+    [
+     "Комплектація",
+     "Годинник, фірмова коробка Movado"
+    ]
+   ],
+   "img": [
+    "img/206-1.jpg",
+    "img/206-2.jpg",
+    "img/206-3.jpg"
+   ],
+   "ru": {
+    "name": "BOLD Black Bracelet Gray Dial Blue Dot & Hands",
+    "desc": "Часы Movado BOLD в чёрном исполнении: чёрный корпус и браслет, серый циферблат с фирменной синей точкой и синими стрелками. Браслет с раскладной застёжкой Movado BOLD. В фирменной коробке Movado."
+   },
+   "en": {
+    "name": "BOLD Black Bracelet Gray Dial Blue Dot & Hands",
+    "desc": "Movado BOLD in black: black case and bracelet, grey dial with the signature blue dot and blue hands. Bracelet with a Movado BOLD deployant clasp. In the original Movado box."
+   }
+  },
+  {
+   "id": 207,
+   "cat": "watches",
+   "b": "Movado",
+   "name": "BOLD Black Dial Black Leather Strap",
+   "c": 4999,
+   "o": 10000,
+   "from": false,
+   "sold": false,
+   "desc": "Годинник Movado BOLD повністю в чорному: чорний корпус, чорний циферблат із фірмовою крапкою та чорний шкіряний ремінець. Мінімалістичний дизайн без цифр. У фірмовій коробці Movado.",
+   "specs": [
+    [
+     "Тип",
+     "Наручний годинник"
+    ],
+    [
+     "Колекція",
+     "BOLD"
+    ],
+    [
+     "Циферблат",
+     "Чорний"
+    ],
+    [
+     "Ремінець",
+     "Чорний, натуральна шкіра"
+    ],
+    [
+     "Комплектація",
+     "Годинник, фірмова коробка Movado"
+    ]
+   ],
+   "img": [
+    "img/207-1.jpg",
+    "img/207-2.jpg",
+    "img/207-3.jpg"
+   ],
+   "ru": {
+    "name": "BOLD Black Dial Black Leather Strap",
+    "desc": "Часы Movado BOLD полностью в чёрном: чёрный корпус, чёрный циферблат с фирменной точкой и чёрный кожаный ремешок. Минималистичный дизайн без цифр. В фирменной коробке Movado."
+   },
+   "en": {
+    "name": "BOLD Black Dial Black Leather Strap",
+    "desc": "All-black Movado BOLD: black case, black dial with the signature dot and a black leather strap. Minimal design with no numerals. In the original Movado box."
+   }
+  },
+  {
+   "id": 208,
+   "cat": "watches",
+   "b": "Movado",
+   "name": "Museum Gold-Tone Black Dial Black Leather Strap",
+   "c": 4999,
+   "o": 10000,
+   "from": false,
+   "sold": false,
+   "desc": "Класичний годинник Movado Museum у золотистому корпусі з чорним циферблатом і фірмовою золотистою крапкою на позначці 12. Чорний шкіряний ремінець, тонкий елегантний силует. У фірмовій коробці Movado.",
+   "specs": [
+    [
+     "Тип",
+     "Наручний годинник"
+    ],
+    [
+     "Колекція",
+     "Museum"
+    ],
+    [
+     "Корпус",
+     "Золотистий"
+    ],
+    [
+     "Циферблат",
+     "Чорний"
+    ],
+    [
+     "Ремінець",
+     "Чорний, натуральна шкіра"
+    ],
+    [
+     "Комплектація",
+     "Годинник, фірмова коробка Movado"
+    ]
+   ],
+   "img": [
+    "img/208-1.jpg",
+    "img/208-2.jpg",
+    "img/208-3.jpg"
+   ],
+   "ru": {
+    "name": "Museum Gold-Tone Black Dial Black Leather Strap",
+    "desc": "Классические часы Movado Museum в золотистом корпусе с чёрным циферблатом и фирменной золотистой точкой на отметке 12. Чёрный кожаный ремешок, тонкий элегантный силуэт. В фирменной коробке Movado."
+   },
+   "en": {
+    "name": "Museum Gold-Tone Black Dial Black Leather Strap",
+    "desc": "Classic Movado Museum in a gold-tone case with a black dial and the signature gold dot at 12. Black leather strap and a slim, elegant profile. In the original Movado box."
    }
   },
   {
