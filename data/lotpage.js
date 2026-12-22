@@ -96,12 +96,12 @@ ${im.length>1?`<div class="th">${im.slice(0,12).map((p,i)=>`<span><img src="/${e
 <p>${esc(l.desc||'')}</p>${MORE[l.id]?`<p>${esc(MORE[l.id])}</p>`:''}
 ${specs.length?`<h2>Характеристики</h2><table>${specs.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`:''}
 <h2>Оплата і доставка</h2>
-<ul class="t"><li>Без передоплати: оглядаєте товар у відділенні Нової пошти й оплачуєте після огляду.</li><li>Також можлива оплата переказом на картку.</li><li>Відправка Новою поштою по всій Україні в день замовлення або наступного дня.</li><li>Самовивіз у Києві: Поділ, Оболонь.</li><li>Додаткові фото й відео надсилаємо на запит.</li></ul>
+<ul class="t"><li>Без передоплати: оглядаєте товар у відділенні Нової пошти й оплачуєте після огляду.</li><li>Також можлива оплата переказом на картку.</li><li>Відправка Новою поштою по всій Україні в день замовлення або наступного дня.</li><li>Самовивіз у Києві: Поділ, Оболонь.</li><li>Якщо річ не підійшла, її можна <a href="/#return">повернути протягом 14 днів</a> з дня отримання, з бирками. Якщо помилка з нашого боку, доставку оплачуємо ми.</li><li>Додаткові фото й відео надсилаємо на запит.</li></ul>
 </div></article>
 ${same.length?`<section class="rel"><h2>Інші лоти: ${esc((CATN[l.cat]||'').toLowerCase())}</h2><nav>${same.map(x=>`<a href="/lot/${x.id}/">${esc(full(x))}</a>`).join('')}</nav></section>`:''}
 ${other.length?`<section class="rel"><h2>Інші категорії</h2><nav>${other.map(c=>`<a href="/#grid">${CATN[c]}</a>`).join('')}</nav></section>`:''}
 </main>
-<footer><div class="w"><span>© 2026 <b>KyivLot</b> · Київ · <a href="tel:+380974229585">+380 97 422 95 85</a></span><span><a href="https://t.me/POPURKA" rel="noopener">Telegram</a> · <a href="https://www.instagram.com/kyivlot/" rel="noopener">Instagram</a> · <a href="https://kyivlot.olx.ua/uk/home/" rel="noopener">OLX</a> · <a href="https://shafa.ua/uk/member/user-670640445" rel="noopener">Shafa</a></span></div></footer>
+<footer><div class="w"><span>© 2026 <b>KyivLot</b> · Київ · <a href="tel:+380974229585">+380 97 422 95 85</a></span><span><a href="https://t.me/POPURKA" rel="noopener">Telegram</a> · <a href="https://www.instagram.com/kyivlot/" rel="noopener">Instagram</a> · <a href="https://kyivlot.olx.ua/uk/home/" rel="noopener">OLX</a> · <a href="https://shafa.ua/uk/member/user-670640445" rel="noopener">Shafa</a> · <a href="/#return">Повернення</a> · <a href="/?bug=lot-${l.id}" rel="nofollow">Повідомити про помилку</a></span></div></footer>
 <script>document.querySelectorAll('.th img').forEach(t=>t.onclick=()=>{document.querySelector('.ph img').src=t.src})</script>
 </body></html>
 `}
