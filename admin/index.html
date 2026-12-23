@@ -56,7 +56,7 @@ main{max-width:860px;margin:0 auto;padding:16px 16px 110px}
 .ck input{width:20px;height:20px;margin:0;accent-color:var(--acc)}
 h4{margin:10px 0 0;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
 .specs .sr{display:grid;grid-template-columns:1fr 1.4fr 40px;gap:6px;margin-bottom:6px}
-.specs .sr button{padding:0}
+.specs .sr button{padding:0}.specs .own{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px}.specs .own.hide{display:none}
 .phs{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
 .ph{position:relative;border:1px solid var(--line);background:#eeeae2;aspect-ratio:1}
 .ph img{width:100%;height:100%;object-fit:contain}
@@ -359,7 +359,7 @@ function openEd(i,lot,noPush){EI=i;E=JSON.parse(JSON.stringify(lot||LOTS[i]));$(
 function readEd(){const n=v=>v===''?'':+v;E.id=+F('fId').value;E.cat=F('fCat').value;E.b=F('fB').value.trim();E.name=F('fName').value.trim();E.c=+F('fC').value||0;E.o=+F('fO').value||0;
  const qv=F('fQ').value.trim();if(qv==='')delete E.q;else E.q=+qv;E.from=F('fFrom').checked;const st=F('fSt').value;E.sold=st=='sold'||E.q===0;if(st&&st!='sold')E.st=st;else delete E.st;
  if(F('fHide').checked)E.hide=true;else delete E.hide;E.desc=F('fDesc').value.trim();
- E.specs=[...document.querySelectorAll('#specs .sr')].map(r=>[r.children[0].value.trim(),r.children[1].value.trim()]).filter(r=>r[0]||r[1]);
+ E.specs=[...document.querySelectorAll('#specs .sr')].map(r=>[r.children[0].value.trim(),r.children[1].value.trim()]).filter(r=>r[0]||r[1]);readTr();
  // «Комплектація» редагується в блоці «Комплект», у характеристиках лишається на своєму місці
  const kt=F('fKitT').value.trim();if(kt)E.specs.splice(Math.min(KP<0?E.specs.length:KP,E.specs.length),0,[KSPEC,kt]);
  const ru={name:F('fRuN').value.trim(),desc:F('fRuD').value.trim()},en={name:F('fEnN').value.trim(),desc:F('fEnD').value.trim()};
@@ -414,7 +414,18 @@ $('kfile').onchange=async()=>{const fs=[...$('kfile').files];$('kfile').value=''
  try{for(let k=0;k<fs.length;k++){busyEl&&(busyEl.textContent=`Обробка фото ${k+1} / ${fs.length}…`);const b=await processImg(fs[k],F('fWhite').checked);
    const p=`img/${E.id}-kit-${Math.random().toString(36).slice(2,8)}.jpg`;IMG[p]=b;(E.kitImg=E.kitImg||[]).push(p)}}
  catch(err){alert('Не вдалося обробити фото: '+err.message)}busy();drawKit();autoRun()};
-function drawSpecs(){KP=(E.specs||[]).findIndex(s=>s[0]===KSPEC);$('specs').innerHTML=(E.specs||[]).filter((s,i)=>i!==KP).map(([k,v])=>`<div class="sr"><input value="${esc(k)}" placeholder="Назва"><input value="${esc(v)}" placeholder="Значення"${KLDESC.vocab[k]?` list="dl-${Object.keys(KLDESC.vocab).indexOf(k)}"`:''}><button data-rm aria-label="Видалити">×</button></div>`).join('')}
+/* колір: список або «свій» з укр і рус назвою. Переклад лежить у lot.tr {укр:[рус, англ]}, сайт бере його для RU/EN */
+function colRow(k,v){const G=KLDESC.colors[k],inP=!v||Object.values(G).some(g=>g[v]);const t=inP?'':((E.tr||{})[v]||[])[0]||KLDESC.ruOf(v);
+ return`<div class="sr"><input value="${esc(k)}" placeholder="Назва"><select aria-label="${esc(k)}"><option value="">Оберіть</option><option data-own value="${esc(inP?'':v)}" ${inP?'':'selected'}>Свій колір…</option>${Object.entries(G).map(([n,g])=>`<optgroup label="${n}">${Object.keys(g).map(c=>`<option ${c===v?'selected':''}>${esc(c)}</option>`).join('')}</optgroup>`).join('')}</select><button data-rm aria-label="Видалити">×</button><div class="own${inP?' hide':''}"><input data-ou placeholder="Колір українською" value="${esc(inP?'':v)}"><input data-or placeholder="Цвет по-русски" value="${esc(t)}"></div></div>`}
+$('specs').addEventListener('input',e=>{const r=e.target.closest('.sr'),s=r.children[1],o=r.querySelector('.own');if(!o)return;r.dataset.t=1;
+ if(e.target===s)o.classList.toggle('hide',!s.selectedOptions[0].hasAttribute('data-own'));
+ if(e.target.matches('[data-ou]')){s.querySelector('[data-own]').value=e.target.value.trim();const x=o.querySelector('[data-or]');if(!x.dataset.t)x.value=KLDESC.ruOf(e.target.value.trim())}
+ if(e.target.matches('[data-or]'))e.target.dataset.t=1});
+function readTr(){const tr={};document.querySelectorAll('#specs .sr').forEach(r=>{const o=r.querySelector('.own'),v=r.children[1].value.trim();if(!o||!v)return;
+ if(!r.dataset.t){if(E.tr&&E.tr[v])tr[v]=E.tr[v];return} // рядок не чіпали: лот не змінюємо
+ const own=r.children[1].selectedOptions[0].hasAttribute('data-own'),p=!own&&Object.values(KLDESC.colors[r.children[0].value]||{}).map(g=>g[v]).find(Boolean),x=o.querySelector('[data-or]').value.trim();
+ if(p)tr[v]=p;else if(x)tr[v]=[x]});if(Object.keys(tr).length)E.tr=tr;else delete E.tr}
+function drawSpecs(){KP=(E.specs||[]).findIndex(s=>s[0]===KSPEC);$('specs').innerHTML=(E.specs||[]).filter((s,i)=>i!==KP).map(([k,v])=>KLDESC.colors[k]?colRow(k,v):`<div class="sr"><input value="${esc(k)}" placeholder="Назва"><input value="${esc(v)}" placeholder="Значення"${KLDESC.vocab[k]?` list="dl-${Object.keys(KLDESC.vocab).indexOf(k)}"`:''}><button data-rm aria-label="Видалити">×</button></div>`).join('')}
 $('specs').onclick=e=>{if(e.target.closest('[data-rm]')){e.target.closest('.sr').remove();autoRun()}};
 $('addSpec').onclick=()=>{readEd();E.specs.push(['','']);drawSpecs();const r=$('specs').lastElementChild;r&&r.children[0].focus()};
 function drawPh(){const a=E.img||[];
