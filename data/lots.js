@@ -2972,8 +2972,8 @@ window.KL={
     ]
    ],
    "img": [
-    "img/141-1-g353.jpg",
     "img/141-2-yt7j.jpg",
+    "img/141-1-g353.jpg",
     "img/141-3-llj2.jpg"
    ],
    "kitImg": [
