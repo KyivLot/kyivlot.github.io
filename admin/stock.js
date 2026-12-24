@@ -109,6 +109,8 @@ const e=s=>X.esc(s);
 function shell(){
  $('tStock').innerHTML=`<div class="tools"><input id="stQ" type="search" placeholder="Назва, код коробки, лот" aria-label="Пошук по складу" autocomplete="off"><label class="stScan pri"><span id="stSc">Сканувати</span><input type="file" id="stFile" accept="image/*" capture="environment"></label></div>
  <p class="stStat"><span id="stS" role="status"></span> <button id="stR" class="hide">Повторити</button></p>
+ <p style="margin:0 0 12px"><label class="stScan"><span id="stIt">Завантажити перерахунок (Excel)</span><input type="file" id="stIf"></label></p>
+ <div id="stImp" class="hide" role="region" aria-label="Перерахунок з файлу"></div>
  <div class="cats stView"><button data-v="list" aria-pressed="true">Товари</button><button data-v="sum" aria-pressed="false">Підсумки</button></div>
  <div id="stSum" class="hide"></div>
  <div id="stList"><div class="cats" id="stCats"></div>
@@ -118,7 +120,7 @@ function shell(){
  <p style="margin-top:24px"><button id="stCsv">Завантажити для Excel</button></p>
  <p class="note">Кількість тут окрема від сайту: продав пару, зміни і тут, і в лоті.</p>
  <datalist id="stBoxes"></datalist>`;
- $('stQ').oninput=()=>{box='';lim=120;go('list')};$('stShow').onchange=$('stSort').onchange=()=>{lim=120;draw()};$('stMore').onclick=()=>{lim+=120;draw()};$('stR').onclick=sync;$('stCsv').onclick=csv;
+ $('stQ').oninput=()=>{box='';lim=120;go('list')};$('stShow').onchange=$('stSort').onchange=()=>{lim=120;draw()};$('stMore').onclick=()=>{lim+=120;draw()};$('stR').onclick=sync;$('stCsv').onclick=csv;$('stIf').onchange=pick;
  $('tStock').querySelector('.stView').onclick=v=>{const b=v.target.closest('button');if(b)go(b.dataset.v)};
  $('stCats').onclick=v=>{const b=v.target.closest('button');if(b){cat=b.dataset.c;lim=120;draw()}};
  $('stRows').onclick=v=>{const t=v.target.closest('[data-b]'),r=v.target.closest('[data-id]');if(t)setBox(t.dataset.b);else if(r)open(r.dataset.id)};
@@ -208,6 +210,69 @@ async function scan(inp,txt,done){const f=inp.files[0],t=txt.textContent;inp.val
 function csv(){const q=v=>{let s=String(v??'');if(/^[=+@-]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'};
  const rows=[['Лот','Бренд','Назва','Категорія','Коробка','Кількість','Ціна','Сума','Нотатка'],...found(items()).flatMap(d=>d.places.map(p=>[d.lot,d.brand,d.name,CN[d.cat],p.box,p.qty,d.price,d.price!==null&&Number.isFinite(p.qty)?d.price*p.qty:'',d.note]))];
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv'}));a.download='sklad-kyivlot.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+
+/* ---------- перерахунок з файлу Excel: читається в телефоні, перед записом показує, що зміниться ---------- */
+async function unzip(buf,want){const u=new Uint8Array(buf),v=new DataView(buf),out=new Map();
+ let z=u.length-22;while(z>=0&&v.getUint32(z,true)!==0x06054b50)z--;
+ if(z<0)throw new Error('це не файл Excel (.xlsx)');
+ for(let n=v.getUint16(z+10,true),o=v.getUint32(z+16,true);n--;){const m=v.getUint16(o+10,true),size=v.getUint32(o+20,true),nl=v.getUint16(o+28,true),at=v.getUint32(o+42,true),name=new TextDecoder().decode(u.subarray(o+46,o+46+nl));
+  o+=46+nl+v.getUint16(o+30,true)+v.getUint16(o+32,true);if(!want(name))continue;
+  const d=at+30+v.getUint16(at+26,true)+v.getUint16(at+28,true),b=new Blob([u.subarray(d,d+size)]);
+  out.set(name,await new Response(m?b.stream().pipeThrough(new DecompressionStream('deflate-raw')):b).text())}
+ return out}
+async function sheets(file){const z=await unzip(await file.arrayBuffer(),n=>/^xl\/(sharedStrings|worksheets\/sheet\d+)\.xml$/.test(n)),
+  xml=t=>new DOMParser().parseFromString(t,'application/xml'),all=(n,t)=>[...n.getElementsByTagNameNS('*',t)],text=n=>all(n,'t').filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('');
+ const ss=z.has('xl/sharedStrings.xml')?all(xml(z.get('xl/sharedStrings.xml')),'si').map(text):[];z.delete('xl/sharedStrings.xml');
+ return[...z].sort((a,b)=>a[0].localeCompare(b[0],'en',{numeric:true})).map(([,t])=>all(xml(t),'row').map(r=>{const o=[];all(r,'c').forEach((c,i)=>{const a=(c.getAttribute('r')||'').replace(/\d/g,''),k=a?[...a].reduce((s,x)=>s*26+x.charCodeAt(0)-64,0)-1:i,t=c.getAttribute('t');
+  o[k]=(t==='inlineStr'?text(c):t==='s'?ss[+all(c,'v')[0]?.textContent]??'':all(c,'v')[0]?.textContent??'').trim()});return o}))}
+const COLS={name:/^(товар|назва|название)/i,box:/^(код|коробка)/i,qty:/^(кол|к-сть|кільк)/i,lot:/^лот/i,note:/^(примеч|приміт|нотат)/i};
+const GIFT=[['brushes',/кист|пенз/i],['curler',/ресни|вій|вії/i]];
+const same=(a,b)=>{const k=l=>l.map(p=>bk(p.box)+':'+p.qty).sort().join('|');return k(a)===k(b)};
+// рядки файлу -> записи складу: той самий лот у кількох рядках стає кількома коробками
+function plan(tabs){let rows,ix;
+ for(const t of tabs){const h=t.findIndex(r=>['name','box','qty','lot'].every(k=>r.some(c=>COLS[k].test(c||''))));if(h>=0){ix=Object.fromEntries(Object.entries(COLS).map(([k,x])=>[k,t[h].findIndex(c=>x.test(c||''))]));rows=t.slice(h+1);break}}
+ if(!rows)throw new Error('у файлі немає колонок «Товар», «Код», «Кол-во», «Лот»');
+ const now=items(),byId=new Map(now.map(d=>[d.id,d])),R=recs(),got=new Map(),bad=[],kind=new Map(),pre=b=>b.slice(0,5);
+ const list=rows.map(r=>{const v=k=>ix[k]<0?'':r[ix[k]]||'',b=v('box');return{name:v('name'),box:/^без кода|^без коду/i.test(b)?'':b.toUpperCase(),qty:v('qty'),lot:v('lot'),note:v('note')}}).filter(r=>r.name||r.box||r.lot);
+ for(const r of list){const d=byId.get('lot-'+r.lot);if(d&&r.box)kind.set(pre(r.box),d.cat)}
+ for(const r of list){let id;const g=/^(подар|gift)/i.test(r.lot)&&GIFT.find(([,x])=>x.test(r.name));
+  if(!/^\d{1,5}$/.test(r.qty)){bad.push([r,'незрозуміла кількість']);continue}
+  if(/^\d+$/.test(r.lot)){id='lot-'+r.lot;if(!byId.has(id)){bad.push([r,`лота № ${r.lot} немає на сайті`]);continue}}
+  else if(/^(подар|gift)/i.test(r.lot)){id=g&&'gift-'+g[0];if(!byId.has(id)){bad.push([r,'такого подарунка немає на сайті']);continue}}
+  else{const own=r.box?now.find(d=>!d.linked&&d.places.some(p=>bk(p.box)===bk(r.box))):now.find(d=>!d.linked&&[d.name,d.brand+' '+d.name].some(s=>norm(s)===norm(r.name)));id=own?own.id:'x-'+(bk(r.box)||bk(r.name))}
+  const x=got.get(id)||{id,name:byId.get(id)?.name||r.name,places:[],note:[]};got.set(id,x);
+  const p=x.places.find(p=>bk(p.box)===bk(r.box));if(p)p.qty+=+r.qty;else x.places.push({box:r.box,qty:+r.qty});
+  if(r.note&&!x.note.includes(r.note))x.note.push(r.note);x.cat=kind.get(pre(r.box))||'other'}
+ const fresh=[],diff=[],eq=[];
+ for(const x of got.values()){const d=byId.get(x.id),old=R[x.id],note=[old?.note,...x.note.filter(n=>!old?.note?.includes(n))].filter(Boolean).join('. ');
+  const brand=[...new Set(now.map(d=>d.brand).filter(Boolean))].find(b=>norm(x.name).startsWith(norm(b)))||'';
+  const head=old?{...old}:d?{snap:{name:d.name,brand:d.brand,cat:d.cat,price:d.price,...(d.lot?{lot:d.lot}:{})}}:{name:x.name.slice(brand.length).trim()||x.name,brand,cat:x.cat,price:null};
+  x.lot=d?.lot;if(d)x.name=[d.brand,d.name].filter(Boolean).join(' ');x.was=old?.places;x.rec={...head,places:x.places,note,photos:old?.photos||[]};
+  (!old?fresh:same(old.places||[],x.places)?eq:diff).push(x)}
+ return{fresh,diff,eq,bad,miss:now.filter(d=>d.lot&&d.linked&&!got.has(d.id))}}
+const pcs=a=>a.reduce((n,x)=>n+x.places.reduce((m,p)=>m+p.qty,0),0),shown=l=>l.map(p=>`${p.box||'без коду'}: ${p.qty??'?'}`).join(', ');
+async function pick(){const inp=$('stIf'),f=inp.files[0],w=$('stImp'),t=$('stIt');inp.value='';if(!f)return;t.textContent='Читаю…';inp.disabled=true;
+ const fail=m=>{w.innerHTML=`<p class="err" role="alert">${e(m)}</p>`};w.classList.remove('hide');w.innerHTML='';
+ try{const tabs=await sheets(f);
+  // порівнювати можна лише зі свіжим складом, інакше легко затерти записане з іншого пристрою
+  sync();while(running)await new Promise(z=>setTimeout(z,100));
+  if(state!=='ok')fail(locked?'Склад зашифровано іншим паролем. Записувати не можна, щоб не затерти старі дані.':'Немає зв\'язку, тому не можу звірити файл зі складом. Спробуй ще раз, коли з\'явиться інтернет.');
+  else ask(plan(tabs),f.name)}
+ catch(x){console.warn(x);fail('Файл не прочитався: '+x.message)}
+ t.textContent='Завантажити перерахунок (Excel)';inp.disabled=false}
+function ask(P,name){const w=$('stImp'),n=P.fresh.length,own=P.fresh.filter(x=>x.id.startsWith('x-')).length;
+ w.innerHTML=`<p class="note">Файл ${e(name)}</p>
+ ${n?`<p>Запишу ${pos(n)}, ${X.fmt(pcs(P.fresh))} шт.${own?` Серед них без картки на сайті: ${own}.`:''}</p>`:P.diff.length?'':'<p>Усе з файлу вже є на складі. Записувати нічого.</p>'}
+ ${n&&P.eq.length?`<p class="note">Уже записано так само: ${P.eq.length}.</p>`:''}
+ ${P.diff.length?`<p><b>Тут уже є твої записи, і вони інші.</b> Познач, що замінити на дані з файлу. Без позначки лишаю твоє.</p>${P.diff.length>1?'<label class="stCh"><input type="checkbox" id="stAll"><span><b>Замінити всі</b></span></label>':''}${P.diff.map((x,i)=>`<label class="stCh"><input type="checkbox" data-d="${i}"><span>${e((x.lot?'№ '+x.lot+' ':'')+x.name)}<small>зараз ${e(shown(x.was||[]))}</small><small>у файлі ${e(shown(x.places))}</small></span></label>`).join('')}`:''}
+ ${P.miss.length?`<p class="note">Немає у файлі, не чіпаю: лоти ${P.miss.map(d=>d.lot).join(', ')}.</p>`:''}
+ ${P.bad.length?`<p class="err">Пропускаю рядки (${P.bad.length}): ${P.bad.map(([r,m])=>e(`${r.name||r.box}, ${m}`)).join('; ')}.</p>`:''}
+ <div class="stGo">${n||P.diff.length?'<button class="pri" id="stOk">Записати на склад</button>':''}<button id="stNo">${n||P.diff.length?'Скасувати':'Закрити'}</button></div>`;
+ const ch=[...w.querySelectorAll('[data-d]')],ok=$('stOk'),done=()=>{w.classList.add('hide');w.innerHTML=''},upd=()=>{if(ok)ok.disabled=!n&&!ch.some(c=>c.checked);if($('stAll'))$('stAll').checked=ch.every(c=>c.checked)};
+ ch.forEach(c=>c.onchange=upd);if($('stAll'))$('stAll').onchange=v=>{ch.forEach(c=>c.checked=v.target.checked);upd()};upd();$('stNo').onclick=done;
+ if(ok)ok.onclick=async()=>{ok.disabled=true;const go1=[...P.fresh,...ch.filter(c=>c.checked).map(c=>P.diff[+c.dataset.d])],at=Date.now();
+  try{for(const x of go1)pend.set(x.id,{...x.rec,at});await keepPend()}catch(x){ok.disabled=false;X.toast('Телефон не дав зберегти: '+x.message);return}
+  done();state='save';go('list');sync();X.toast('Записано: '+pos(go1.length))}}
 
 return{
  async init(ctx){X=ctx;shell();
