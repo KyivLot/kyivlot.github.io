@@ -338,7 +338,13 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 6
+   "q": 6,
+   "img": [
+    "img/134-1.jpg",
+    "img/134-2.jpg",
+    "img/134-3.jpg"
+   ],
+   "kit": "versace"
   },
   {
    "id": 111,
@@ -1462,7 +1468,8 @@ window.KL={
     "name": "Navigator Tortoise Gold Medusa",
     "desc": "Versace navigator sunglasses in a tortoiseshell frame with a gold-tone metal rim. Brown lenses, Medusa medallions on the frame corners and VERSACE on the temples. Comes with the original Versace box, case, certificate and instructions: see the kit in the gallery."
    },
-   "kit": "versace"
+   "kit": "versace",
+   "hide": true
   },
   {
    "id": 135,
