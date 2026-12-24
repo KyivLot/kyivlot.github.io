@@ -66,7 +66,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 2,
+   "q": 4,
    "st": "few"
   },
   {
@@ -99,7 +99,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 5
+   "q": 7
   },
   {
    "id": 104,
@@ -130,7 +130,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "q": 17
   },
   {
    "id": 105,
@@ -158,7 +159,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 1
+   "q": 8
   },
   {
    "id": 106,
@@ -194,7 +195,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 4
+   "q": 2
   },
   {
    "id": 107,
@@ -226,7 +227,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 2
+   "q": 10
   },
   {
    "id": 108,
@@ -297,7 +298,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 3
+   "q": 9
   },
   {
    "id": 110,
@@ -337,7 +338,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 4
+   "q": 6
   },
   {
    "id": 111,
@@ -377,7 +378,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 4
+   "q": 6
   },
   {
    "id": 112,
@@ -413,7 +414,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 6
+   "q": 4
   },
   {
    "id": 113,
@@ -453,7 +454,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 7
+   "q": 9
   },
   {
    "id": 114,
@@ -501,7 +502,7 @@ window.KL={
     "desc": "Women's Burberry butterfly sunglasses in black acetate with grey gradient lenses. Metal temples in the signature Burberry beige check. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
    "kit": "burberry",
-   "q": 5
+   "q": 3
   },
   {
    "id": 115,
@@ -597,7 +598,7 @@ window.KL={
     "desc": "Oval Burberry sunglasses in a chunky black frame with dark grey lenses. Wide temples with a gold-tone TB monogram and an embossed pattern. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
    "kit": "burberry",
-   "q": 5
+   "q": 2
   },
   {
    "id": 117,
@@ -645,7 +646,7 @@ window.KL={
     "desc": "Rectangular Burberry sunglasses in black acetate with dark grey lenses. BURBERRY lettering in the house colours on the temples. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
    "kit": "burberry",
-   "q": 4
+   "q": 1
   },
   {
    "id": 118,
@@ -741,7 +742,7 @@ window.KL={
     "desc": "Rectangular Burberry sunglasses in a matte orange frame with dark grey lenses and black BURBERRY lettering on the temples. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
    "kit": "burberry",
-   "q": 4
+   "q": 7
   },
   {
    "id": 120,
@@ -789,7 +790,7 @@ window.KL={
     "desc": "Burberry shield sunglasses with a single gold-brown lens printed with a large BURBERRY logo. Black temples with the logo. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
    "kit": "burberry",
-   "q": 8
+   "q": 9
   },
   {
    "id": 121,
@@ -837,7 +838,7 @@ window.KL={
     "desc": "Burberry shield sunglasses with a single grey lens printed with a large BURBERRY logo. White temples with the logo. Comes with a Burberry box, case and envelope with card: see the kit in the gallery."
    },
    "kit": "burberry",
-   "q": 8
+   "q": 4
   },
   {
    "id": 122,
@@ -885,7 +886,7 @@ window.KL={
     "desc": "Gucci aviator sunglasses in a gold-tone metal frame with a double bridge. Grey gradient lenses printed with the GG monogram, black temple tips. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
    "kit": "gucci-green",
-   "q": 7
+   "q": 2
   },
   {
    "id": 123,
@@ -933,7 +934,7 @@ window.KL={
     "desc": "Gucci navigator sunglasses in a gunmetal frame with a double bridge, classic green lenses and black temples with the logo. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
    "kit": "gucci-green",
-   "q": 4
+   "q": 2
   },
   {
    "id": 124,
@@ -1029,7 +1030,7 @@ window.KL={
     "desc": "Rectangular Gucci sunglasses in havana tortoiseshell with dark grey lenses and a gold-tone GUCCI plaque on the temples. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
    "kit": "gucci-green",
-   "q": 5
+   "q": 2
   },
   {
    "id": 126,
@@ -1076,7 +1077,8 @@ window.KL={
     "name": "Oversized Square Black Gold Interlocking G Logo",
     "desc": "Women's oversized square Gucci sunglasses in black with grey gradient lenses and the gold-tone Interlocking G logo on the temples. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-green"
+   "kit": "gucci-green",
+   "q": 1
   },
   {
    "id": 127,
@@ -1123,7 +1125,8 @@ window.KL={
     "name": "Oversized Square Black Metal Bridge",
     "desc": "Women's oversized hexagonal Gucci sunglasses in black with grey gradient lenses and a gold-tone Horsebit detail on the temples. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-green"
+   "kit": "gucci-green",
+   "q": 2
   },
   {
    "id": 128,
@@ -1170,7 +1173,8 @@ window.KL={
     "name": "Round Optical Gold Black",
     "desc": "Round Gucci glasses with a thin gold-tone metal frame and clear lenses. Black temples with GUCCI lettering. The frame can be fitted with prescription lenses. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-green"
+   "kit": "gucci-green",
+   "q": 5
   },
   {
    "id": 129,
@@ -1217,7 +1221,8 @@ window.KL={
     "name": "Geometric Rimless Gold Optical",
     "desc": "Women's oversized geometric Gucci glasses in a thin gold-tone frame with clear lenses, a GG logo on the lens and mint temple tips. The frame can be fitted with prescription lenses. Comes with a Gucci box, red velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-red"
+   "kit": "gucci-red",
+   "q": 3
   },
   {
    "id": 130,
@@ -1264,7 +1269,8 @@ window.KL={
     "name": "Oversized Square Tortoiseshell Havana",
     "desc": "Women's oversized square Gucci sunglasses in havana tortoiseshell with brown gradient lenses and large gold-tone GUCCI lettering on the temples. Comes with a Gucci box, red velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-red"
+   "kit": "gucci-red",
+   "q": 5
   },
   {
    "id": 131,
@@ -1311,7 +1317,8 @@ window.KL={
     "name": "Rimless Rectangular Green Gradient",
     "desc": "Rimless rectangular Gucci sunglasses with green gradient lenses, a gold-tone bridge and GG hinges, tortoiseshell temples. Comes with a Gucci box, red velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-red"
+   "kit": "gucci-red",
+   "q": 2
   },
   {
    "id": 132,
@@ -1358,7 +1365,8 @@ window.KL={
     "name": "Rimless Square Gold Gradient",
     "desc": "Women's oversized rimless square Gucci sunglasses with grey gradient lenses and thin gold-tone temples with an open-work hinge and logo. Comes with a Gucci box, red velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-red"
+   "kit": "gucci-red",
+   "q": 2
   },
   {
    "id": 133,
@@ -1405,7 +1413,8 @@ window.KL={
     "name": "Square Black Gold GUCCI Logo",
     "desc": "Women's oversized square Gucci sunglasses in black with grey gradient lenses and large gold-tone GUCCI lettering on the temples. Comes with a Gucci box, red velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
-   "kit": "gucci-red"
+   "kit": "gucci-red",
+   "q": 3
   },
   {
    "id": 134,
@@ -1499,7 +1508,8 @@ window.KL={
     "name": "Oversized Square Black Double Medusa",
     "desc": "Women's oversized square Versace sunglasses in black with dark grey lenses. Double round gold-tone Medusa medallions on the temples. Comes with the original Versace box, case, certificate and instructions: see the kit in the gallery."
    },
-   "kit": "versace"
+   "kit": "versace",
+   "q": 9
   },
   {
    "id": 136,
@@ -1546,7 +1556,8 @@ window.KL={
     "name": "Pilot Gold Black Bridge Medusa",
     "desc": "Versace pilot sunglasses in a gold-tone metal frame with a black bridge plate and Medusa medallion. Dark grey lenses and black Medusa inserts on the temples. Comes with the original Versace box, case, certificate and instructions: see the kit in the gallery."
    },
-   "kit": "versace"
+   "kit": "versace",
+   "q": 10
   },
   {
    "id": 201,
@@ -1573,7 +1584,8 @@ window.KL={
      "Комплектація",
      "Повний комплект"
     ]
-   ]
+   ],
+   "q": 2
   },
   {
    "id": 202,
@@ -1608,7 +1620,8 @@ window.KL={
      "Комплектація",
      "Як на фото"
     ]
-   ]
+   ],
+   "q": 1
   },
   {
    "id": 203,
@@ -1643,7 +1656,8 @@ window.KL={
      "Водозахист",
      "30 м"
     ]
-   ]
+   ],
+   "q": 2
   },
   {
    "id": 204,
@@ -1682,7 +1696,8 @@ window.KL={
      "Комплектація",
      "Як на фото"
     ]
-   ]
+   ],
+   "q": 5
   },
   {
    "id": 205,
@@ -1784,7 +1799,8 @@ window.KL={
    "en": {
     "name": "BOLD Black Bracelet Gray Dial Blue Dot & Hands",
     "desc": "Movado BOLD in black: black case and bracelet, grey dial with the signature blue dot and blue hands. Bracelet with a Movado BOLD deployant clasp. In the original Movado box."
-   }
+   },
+   "q": 1
   },
   {
    "id": 207,
@@ -1830,7 +1846,8 @@ window.KL={
    "en": {
     "name": "BOLD Black Dial Black Leather Strap",
     "desc": "All-black Movado BOLD: black case, black dial with the signature dot and a black leather strap. Minimal design with no numerals. In the original Movado box."
-   }
+   },
+   "q": 1
   },
   {
    "id": 208,
@@ -1880,7 +1897,8 @@ window.KL={
    "en": {
     "name": "Museum Gold-Tone Black Dial Black Leather Strap",
     "desc": "Classic Movado Museum in a gold-tone case with a black dial and the signature gold dot at 12. Black leather strap and a slim, elegant profile. In the original Movado box."
-   }
+   },
+   "q": 1
   },
   {
    "id": 301,
@@ -1940,7 +1958,7 @@ window.KL={
      "Повний комплект"
     ]
    ],
-   "q": 5
+   "q": 6
   },
   {
    "id": 303,
@@ -2122,7 +2140,7 @@ window.KL={
     "desc": "Coach wallet on chain with a cherry print on Signature canvas. Card and cash compartments inside, removable strap."
    },
    "kit": true,
-   "q": 15
+   "q": 17
   },
   {
    "id": 307,
@@ -2222,7 +2240,7 @@ window.KL={
     "desc": "Coach x Peanuts Dempsey 22 tote with Snoopy and Woodstock. A playful collaboration piece. Two handles and a removable strap."
    },
    "kit": true,
-   "q": 4
+   "q": 2
   },
   {
    "id": 309,
@@ -2371,7 +2389,7 @@ window.KL={
     "desc": "Coach Mini Jamie camera bag with a heart logo print. Zip compartment and a wide striped strap."
    },
    "kit": true,
-   "q": 8
+   "q": 10
   },
   {
    "id": 312,
@@ -2420,7 +2438,7 @@ window.KL={
     "desc": "Coach Mini Rowan satchel. Two top handles, removable shoulder strap and silver-tone hardware."
    },
    "kit": true,
-   "q": 6
+   "q": 7
   },
   {
    "id": 313,
@@ -2468,7 +2486,7 @@ window.KL={
     "desc": "Disney x Coach Eva phone crossbody with Evil Queen patches. Top handle and a zip-around compartment."
    },
    "kit": true,
-   "q": 6
+   "q": 4
   },
   {
    "id": 314,
@@ -2620,7 +2638,7 @@ window.KL={
      "Велика кількість, опт"
     ]
    ],
-   "q": 15
+   "q": 11
   },
   {
    "id": 502,
@@ -2762,7 +2780,8 @@ window.KL={
     "img/137-7-o6o9.jpg",
     "img/137-4-90np.jpg",
     "img/137-5-68sa.jpg"
-   ]
+   ],
+   "q": 2
   },
   {
    "id": 138,
@@ -2819,7 +2838,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Солнцезащитные очки Balenciaga геометрической формы: чёрная оправа, тёмно-серые линзы. Золотистый логотип на дужках."
-   }
+   },
+   "q": 4
   },
   {
    "id": 139,
@@ -2876,7 +2896,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Женские солнцезащитные очки Balenciaga в оправе «кошачий глаз»: черепаховая оправа, тёмно-серые линзы. Золотистый логотип на дужках."
-   }
+   },
+   "q": 1
   },
   {
    "id": 140,
@@ -2933,7 +2954,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Солнцезащитные очки Balenciaga прямоугольной формы: красная оправа. Золотистый логотип на дужках."
-   }
+   },
+   "q": 9
   },
   {
    "id": 141,
@@ -2990,7 +3012,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Женские солнцезащитные очки Balenciaga прямоугольной формы: чёрная оправа, чёрные линзы. Золотистый логотип на дужках."
-   }
+   },
+   "q": 2
   },
   {
    "id": 142,
@@ -3046,7 +3069,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Солнцезащитные очки Prada квадратной формы: черепаховая оправа, коричневые линзы. Логотип на дужках."
-   }
+   },
+   "q": 2
   },
   {
    "id": 143,
@@ -3102,7 +3126,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Женские солнцезащитные очки Prada прямоугольной формы: белая оправа, чёрные линзы. Логотип на дужках."
-   }
+   },
+   "q": 4
   },
   {
    "id": 144,
@@ -3158,7 +3183,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Женские солнцезащитные очки Prada прямоугольной формы: черепаховая оправа, коричневые линзы. Логотип на дужках."
-   }
+   },
+   "q": 2
   },
   {
    "id": 145,
@@ -3214,7 +3240,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Солнцезащитные очки Prada геометрической формы: золотистая оправа, коричневые градиентные линзы. Металлические дужки."
-   }
+   },
+   "q": 2
   },
   {
    "id": 146,
@@ -3326,7 +3353,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Женские солнцезащитные очки Prada в оправе «бабочка»: белая оправа, тёмно-серые линзы. Логотип на дужках."
-   }
+   },
+   "q": 2
   },
   {
    "id": 148,
@@ -3382,7 +3410,8 @@ window.KL={
     "img/143-kit-m7htap.jpg",
     "img/143-kit-1hqbhg.jpg",
     "img/143-kit-osu94y.jpg"
-   ]
+   ],
+   "q": 3
   },
   {
    "id": 149,
@@ -3438,7 +3467,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Женские солнцезащитные очки Prada прямоугольной формы: серая оправа, тёмно-серые линзы. Логотип на дужках."
-   }
+   },
+   "q": 4
   },
   {
    "id": 150,
@@ -3494,7 +3524,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Солнцезащитные очки Prada прямоугольной формы: розовая оправа, фиолетовые линзы. Логотип на дужках."
-   }
+   },
+   "q": 2
   },
   {
    "id": 151,
@@ -3550,7 +3581,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Солнцезащитные очки Prada овальной формы: оранжевая оправа, зелёные линзы. Логотип на дужках."
-   }
+   },
+   "q": 5
   },
   {
    "id": 152,
@@ -3606,7 +3638,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Женские солнцезащитные очки Prada прямоугольной формы: зелёная оправа, зелёные линзы. Логотип на дужках."
-   }
+   },
+   "q": 5
   }
  ]
 };

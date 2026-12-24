@@ -13,7 +13,7 @@ window.KLG={
     "img/gift-curler-4.jpg",
     "img/gift-curler-5.jpg"
    ],
-   "q": 40
+   "q": 26
   },
   {
    "id": "brushes",
@@ -23,7 +23,8 @@ window.KLG={
    "img": [
     "img/gift-brushes-1.jpg",
     "img/gift-brushes-2.jpg"
-   ]
+   ],
+   "q": 26
   }
  ]
 };
