@@ -66,8 +66,7 @@ window.KL={
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
    ],
-   "q": 4,
-   "st": "few"
+   "q": 4
   },
   {
    "id": 103,
@@ -262,7 +261,8 @@ window.KL={
      "Комплектація",
      "Окуляри, фірмова коробка, футляр, сертифікат, інструкція з використання, серветка"
     ]
-   ]
+   ],
+   "hide": true
   },
   {
    "id": 109,
@@ -982,7 +982,8 @@ window.KL={
     "desc": "Rectangular Gucci sunglasses in black with dark grey lenses. Temples in the signature green-red Web stripe with GUCCI lettering. Comes with a Gucci box, green velvet case, pouch, cleaning cloth and certificate: see the kit in the gallery."
    },
    "kit": "gucci-green",
-   "q": 5
+   "q": 5,
+   "hide": true
   },
   {
    "id": 125,
@@ -3297,7 +3298,8 @@ window.KL={
    "ru": {
     "name": "",
     "desc": "Солнцезащитные очки Prada прямоугольной формы: черепаховая оправа, коричневые линзы. Логотип на дужках."
-   }
+   },
+   "hide": true
   },
   {
    "id": 147,
