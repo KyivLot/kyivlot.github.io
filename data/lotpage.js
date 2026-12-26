@@ -103,6 +103,7 @@ ${other.length?`<section class="rel"><h2>Інші категорії</h2><nav>${
 </main>
 <footer><div class="w"><span>© 2026 <b>KyivLot</b> · Київ · <a href="tel:+380974229585">+380 97 422 95 85</a></span><span><a href="https://t.me/POPURKA" rel="noopener">Telegram</a> · <a href="https://www.instagram.com/kyivlot/" rel="noopener">Instagram</a> · <a href="https://kyivlot.olx.ua/uk/home/" rel="noopener">OLX</a> · <a href="https://shafa.ua/uk/member/user-670640445" rel="noopener">Shafa</a> · <a href="/#return">Повернення</a> · <a href="/?bug=lot-${l.id}" rel="nofollow">Повідомити про помилку</a></span></div></footer>
 <script>document.querySelectorAll('.th img').forEach(t=>t.onclick=()=>{document.querySelector('.ph img').src=t.src})</script>
+<script src="/hit.js" defer></script>
 </body></html>
 `}
 function sitemap(lots){const v=lots.filter(l=>!l.hide);
