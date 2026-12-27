@@ -101,7 +101,7 @@ ${specs.length?`<h2>Характеристики</h2><table>${specs.map(r=>`<tr>
 ${same.length?`<section class="rel"><h2>Інші лоти: ${esc((CATN[l.cat]||'').toLowerCase())}</h2><nav>${same.map(x=>`<a href="/lot/${x.id}/">${esc(full(x))}</a>`).join('')}</nav></section>`:''}
 ${other.length?`<section class="rel"><h2>Інші категорії</h2><nav>${other.map(c=>`<a href="/#grid">${CATN[c]}</a>`).join('')}</nav></section>`:''}
 </main>
-<footer><div class="w"><span>© 2026 <b>KyivLot</b> · Київ · <a href="tel:+380974229585">+380 97 422 95 85</a></span><span><a href="https://t.me/POPURKA" rel="noopener">Telegram</a> · <a href="https://www.instagram.com/kyivlot/" rel="noopener">Instagram</a> · <a href="https://kyivlot.olx.ua/uk/home/" rel="noopener">OLX</a> · <a href="https://shafa.ua/uk/member/user-670640445" rel="noopener">Shafa</a> · <a href="/#return">Повернення</a> · <a href="/?bug=lot-${l.id}" rel="nofollow">Повідомити про помилку</a></span></div></footer>
+<footer><div class="w"><span>© 2026 <b>KyivLot</b> · Київ · <a href="tel:+380974229585">+380 97 422 95 85</a></span><span><a href="https://t.me/POPURKA" rel="noopener">Telegram</a> · <a href="https://www.instagram.com/kyivlot/" rel="noopener">Instagram</a> · <a href="https://www.tiktok.com/@kyivlot_" rel="noopener">TikTok</a> · <a href="https://kyivlot.olx.ua/uk/home/" rel="noopener">OLX</a> · <a href="https://shafa.ua/uk/member/user-670640445" rel="noopener">Shafa</a> · <a href="/#return">Повернення</a> · <a href="/?bug=lot-${l.id}" rel="nofollow">Повідомити про помилку</a></span></div></footer>
 <script>document.querySelectorAll('.th img').forEach(t=>t.onclick=()=>{document.querySelector('.ph img').src=t.src})</script>
 <script src="/hit.js" defer></script>
 </body></html>
