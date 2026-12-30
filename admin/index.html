@@ -169,6 +169,7 @@ details[open]>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
   <label>Статус<select id="fSt"><option value="">В наявності</option><option value="few">Залишилось мало</option><option value="reserved">Резерв</option><option value="bulk">Опт</option><option value="sold">Продано</option></select></label>
   <p class="note" style="margin:-6px 0 0">Кількість 1–2 сама показує «Залишилось мало», 0 = продано.</p>
   <label class="ck"><input type="checkbox" id="fHide"> Чернетка: не показувати на сайті</label>
+  <div id="chBox"></div>
   <h4>Фото</h4>
   <div id="phWrap">
    <div class="phs" id="phs"></div>
@@ -211,6 +212,7 @@ details[open]>div{display:flex;flex-direction:column;gap:10px;margin-top:10px}
 <script src="../data/lotpage.js"></script>
 <script src="stock.js"></script>
 <script src="visits.js"></script>
+<script src="channel.js"></script>
 <script src="autodesc.js"></script>
 <script>
 (()=>{
@@ -342,6 +344,7 @@ $('q').oninput=e=>{q=e.target.value.trim().toLowerCase();drawList()};
 function chip(l){const q=l.q!=null&&l.q!==''?+l.q:null;let s='';
  if(l.hide)s+='<span class="chip draft">чернетка</span> ';
  if(l.sold||q===0)s+='<span class="chip sold">продано</span>';else if(l.st=='few'||(q!=null&&q<=2&&!l.st))s+='<span class="chip few">мало</span>';else if(l.st)s+=`<span class="chip ${l.st}">${{reserved:'резерв',bulk:'опт'}[l.st]||l.st}</span>`;
+ if(KLCHAN.on(l)&&!l.hide&&!l.sold&&q!==0)s+=' <span class="chip">канал</span>';
  const o=JSON.parse(LOTS0).find(x=>x.id===l.id);if(l._new||!o)s+=' <span class="chip chg">новий</span>';else if(JSON.stringify(o)!==JSON.stringify(l))s+=' <span class="chip chg">змінено</span>';return s}
 function drawList(){const L=LOTS.map((l,i)=>[l,i]).filter(([l])=>(cat=='all'||l.cat==cat)&&(!q||`${l.id} ${l.b} ${l.name}`.toLowerCase().includes(q))).sort((a,b)=>a[0].id-b[0].id);
  $('list').innerHTML=L.map(([l,i])=>`<div class="row" data-i="${i}"><img src="${esc(thumb(l))}" alt="" loading="lazy"><div><h3><small>№ ${l.id} · ${esc(l.b)}${l.q!=null&&l.q!==''?` · ${l.q} шт.`:''}</small>${esc(l.name)}</h3>${chip(l)}</div><div class="pr">${l.from?'від ':''}${fmt(l.c)} ₴${l.o?`<small><s style="color:var(--dim)">${fmt(l.o)} ₴</s></small>`:''}</div></div>`).join('')||'<p class="note">Нічого не знайдено.</p>';
@@ -359,10 +362,10 @@ function openEd(i,lot,noPush){EI=i;E=JSON.parse(JSON.stringify(lot||LOTS[i]));$(
  F('fRuN').value=E.ru?.name||'';F('fRuD').value=E.ru?.desc||'';F('fEnN').value=E.en?.name||'';F('fEnD').value=E.en?.desc||'';
  F('fWhite').checked=E.white!==false;KT=(E.specs||[]).find(s=>s[0]===KSPEC)?.[1]||'';KA=KT;F('fKitT').value=KT;
  const isOld=!E.img&&E.p;$('phWrap').classList.toggle('hide',!!isOld);$('phOld').classList.toggle('hide',!isOld);$('kitWrap').classList.toggle('hide',!!isOld);
- drawSpecs();drawPh();drawKit();descInit(i<0&&!E.desc);$('ed').classList.add('on');$('ed').scrollTop=0;if(!noPush)history.pushState({ed:1},'')}
+ drawSpecs();drawPh();drawKit();descInit(i<0&&!E.desc);KLCHAN.open(E);$('ed').classList.add('on');$('ed').scrollTop=0;if(!noPush)history.pushState({ed:1},'')}
 function readEd(){const n=v=>v===''?'':+v;E.id=+F('fId').value;E.cat=F('fCat').value;E.b=F('fB').value.trim();E.name=F('fName').value.trim();E.c=+F('fC').value||0;E.o=+F('fO').value||0;
  const qv=F('fQ').value.trim();if(qv==='')delete E.q;else E.q=+qv;E.from=F('fFrom').checked;const st=F('fSt').value;E.sold=st=='sold'||E.q===0;if(st&&st!='sold')E.st=st;else delete E.st;
- if(F('fHide').checked)E.hide=true;else delete E.hide;E.desc=F('fDesc').value.trim();
+ if(F('fHide').checked)E.hide=true;else delete E.hide;KLCHAN.read(E);E.desc=F('fDesc').value.trim();
  E.specs=[...document.querySelectorAll('#specs .sr')].map(r=>[r.children[0].value.trim(),r.children[1].value.trim()]).filter(r=>r[0]||r[1]);readTr();
  // «Комплектація» редагується в блоці «Комплект», у характеристиках лишається на своєму місці
  const kt=F('fKitT').value.trim();if(kt)E.specs.splice(Math.min(KP<0?E.specs.length:KP,E.specs.length),0,[KSPEC,kt]);
@@ -447,16 +450,16 @@ $('file').onchange=async()=>{const fs=[...$('file').files];$('file').value='';if
 async function closeEd(save){if(save){readEd();const err=validate();if(err){$('edErr').textContent=err;return false}
   E.specs=E.specs.filter(r=>r[1]); // порожні рядки шаблону на сайт не йдуть
   if(EI<0){E._new=true;LOTS.push(E)}else LOTS[EI]=E}
- $('ed').classList.remove('on');E=null;drawCats();drawList();upd();return true}
+ $('ed').classList.remove('on');E=null;KLCHAN.close();drawCats();drawList();upd();return true}
 function validate(){if(!E.id||E.id<1)return'Вкажіть № лота.';if(LOTS.some((l,i)=>l.id===E.id&&i!==EI))return`Лот № ${E.id} вже існує.`;
  if(!E.b)return'Вкажіть бренд.';if(!E.name)return'Вкажіть модель / назву.';if(!E.c)return'Вкажіть ціну.';if(E.o&&E.o<=E.c)return'Стара ціна має бути більшою за ціну (або залиште порожньою).';
- if(!E.p&&!(E.img&&E.img.length)&&!E.hide)return'Додайте хоча б одне фото (або позначте як чернетку).';return''}
+ if(!E.p&&!(E.img&&E.img.length)&&!E.hide)return'Додайте хоча б одне фото (або позначте як чернетку).';return KLCHAN.check(E)}
 $('edOk').onclick=()=>{if(closeEd(true)!==false)history.state&&history.state.ed&&history.back()};
 $('edBack').onclick=()=>{history.back()};
 addEventListener('popstate',()=>{if($('ed').classList.contains('on')){readEd();const o=EI<0?null:LOTS[EI];const changed=EI<0?(E.name||E.b||(E.img||[]).length):JSON.stringify(o)!==JSON.stringify(E);
  if(changed&&confirm('Застосувати зміни в цьому лоті?')){if(closeEd(true)===false)history.pushState({ed:1},'')}else closeEd(false)}});
 $('edDel').onclick=()=>{if(!confirm(`Видалити лот № ${E.id} «${E.b} ${E.name}»? Якщо його просто продано, краще поставити статус «Продано».`))return;LOTS.splice(EI,1);EI=-2;$('ed').classList.remove('on');history.back();drawCats();drawList();upd()};
-$('edDup').onclick=()=>{readEd();const c=JSON.parse(JSON.stringify(E));c.id=nextId(c.cat);delete c.img;delete c.p;delete c.n;delete c.sold;delete c.q;delete c.st;c.hide=true;
+$('edDup').onclick=()=>{readEd();const c=JSON.parse(JSON.stringify(E));c.id=nextId(c.cat);delete c.img;delete c.p;delete c.n;delete c.sold;delete c.q;delete c.st;delete c.ch;c.hide=true;
  if(LOTS[EI]&&LOTS[EI].p)c.kit=OLDKIT.has(LOTS[EI].p)?'versace':(['g4','g6'].includes(LOTS[EI].p)?'prada':undefined);if(!c.kit)delete c.kit;c.img=[];openEd(-1,c,true);toast('Копія: додайте фото і зніміть «Чернетку»')};
 const OLDKIT=new Set(['g1','g2','g3','g5','g7','g8','g9','g10','g11','g12','g13']);
 $('new').onclick=()=>{const c=cat=='all'?'glasses':cat;openEd(-1,{id:nextId(c),cat:c,b:c=='glasses'?'Versace':'',name:'',c:c=='glasses'?1399:0,o:c=='glasses'?3999:0,from:false,sold:false,desc:'',specs:JSON.parse(JSON.stringify(TPL[c]||[])),img:[]})};
@@ -486,6 +489,7 @@ function openTab(t){document.querySelectorAll('.tabs button').forEach(x=>x.setAt
  $('mainBar').classList.toggle('hide',t==='stock'||t==='visits');$('stNew').classList.toggle('hide',t!=='stock')} // склад зберігається сам, без «Зберегти на сайт»
 document.querySelector('.tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;openTab(b.dataset.tab);if(b.dataset.tab==='stock')KLSTOCK.show();if(b.dataset.tab==='visits')KLVISITS.show({S,commit,readFile,esc,fmt,thumb,LOTS})};
 const stock=()=>{try{localStorage.setItem('kl-me','1')}catch(e){} // свої заходи лічильник не рахує
+KLCHAN.init({S:()=>S,gh,enc,dec,b64,unb64,busy,toast});
  KLSTOCK.init({S:()=>S,gh,enc,dec,b64,unb64,busy,toast,esc,fmt,thumb,gsrc,openTab,LOTS:()=>LOTS,GF:()=>GF}).catch(e=>console.error(e))};
 
 /* ---------------- gifts ---------------- */
