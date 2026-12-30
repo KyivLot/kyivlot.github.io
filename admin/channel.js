@@ -46,7 +46,7 @@ async function write(id,rec,bytes){                      // rec=null: видал
 let touched=false,wasBrand=false,err='';
 function init(x){X=x;
  $('chBox').innerHTML=`<label class="ck"><input type="checkbox" id="fCh"> Крутити в каналі: повторний пост раз на 3 дні, лот обирається випадково</label>
- <div id="chDoc" class="hide"><p class="note" id="chT" style="margin:0 0 8px"></p>
+ <div id="chDoc" class="hide" style="margin-top:10px"><p class="note" id="chT" style="margin:0 0 8px"></p>
  <div class="g2"><label>Номер накладної<input id="chN" autocomplete="off"></label><label>Інвойс (фото або PDF, до 10 МБ)<input id="chF" type="file" accept="image/*,application/pdf"></label></div>
  <div class="stGo"><button id="chS">Зберегти документ</button><button id="chV" class="hide">Відкрити інвойс</button><button id="chD" class="dng hide">Видалити документ</button></div>
  <p class="err" id="chE"></p></div>`;
