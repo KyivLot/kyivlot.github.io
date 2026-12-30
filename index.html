@@ -666,8 +666,14 @@ function drawTools(){const bs=[...new Set(L.filter(l=>!l.sold&&(cat=='all'||l.ca
  $('fO').innerHTML=SORTS.map(o=>`<option value="${o[0]}"${o[0]==sortBy?' selected':''}>${T(o[1])}</option>`).join('')}
 $('fB').onchange=e=>{brand=e.target.value;draw()};$('fO').onchange=e=>{sortBy=e.target.value;draw()};
 const ST={reserved:'Резерв',few:'Залишилось мало',bulk:'Опт'};
+/* обкладинки вантажимо заздалегідь, по 6 зверху вниз, щоб при гортанні фото вже були готові */
+let warm=false;
+async function warmUp(){const a=[...document.querySelectorAll('#grid img')];
+ for(let k=0;k<a.length;k+=6)await Promise.all(a.slice(k,k+6).map(i=>new Promise(ok=>{if(i.complete&&i.naturalWidth||!i.isConnected)return ok();i.onload=i.onerror=ok;setTimeout(ok,4000);i.loading='eager'})));
+ warm=true;document.querySelectorAll('#grid img').forEach(i=>i.loading='eager')}
+setTimeout(warmUp,300);
 function cardHTML(l){const d=l.o?Math.round((1-l.c/l.o)*100):0;
- return `<button class="card${l.st=='reserved'?' reserved':''}" data-id="${l.id}">${l.sold?'':`<span class="fav" role="button" tabindex="0" data-fav="${l.id}" aria-pressed="${isFav(l.id)}" aria-label="${T('Обране')}">${isFav(l.id)?'★':'☆'}</span>`}<div class="no"><span>№ ${l.id}</span>${l.id==DAY.id?`<em>${T('Лот дня')}</em>`:(ST[l.st]?`<em class="st ${l.st}">${T(ST[l.st])}</em>`:'')}</div><div class="im ${mode(l)}"><img ${l.img?'':`data-k="${l.p}"`} srcset="${ss(l.p)}" sizes="(max-width:800px) 46vw, 24vw" src="${th(img(l))}" data-full="${img(l)}" alt="${esc(l.b+' '+NM(l))}" loading="lazy"></div><h3><span>${esc(l.b)}</span>${esc(NM(l))}</h3><div class="p"><b>${l.from?T('від '):''}${fmt(l.c)} ₴</b>${l.o?`<s>${fmt(l.o)} ₴</s><i>−${d}%</i><em>${T('Економія')} <b>${fmt(l.o-l.c)} ₴</b></em>`:''}</div>${l.sold?`<span class="stamp">${T('Продано')}</span>`:''}</button>`}
+ return `<button class="card${l.st=='reserved'?' reserved':''}" data-id="${l.id}">${l.sold?'':`<span class="fav" role="button" tabindex="0" data-fav="${l.id}" aria-pressed="${isFav(l.id)}" aria-label="${T('Обране')}">${isFav(l.id)?'★':'☆'}</span>`}<div class="no"><span>№ ${l.id}</span>${l.id==DAY.id?`<em>${T('Лот дня')}</em>`:(ST[l.st]?`<em class="st ${l.st}">${T(ST[l.st])}</em>`:'')}</div><div class="im ${mode(l)}"><img ${l.img?'':`data-k="${l.p}"`} srcset="${ss(l.p)}" sizes="(max-width:800px) 46vw, 24vw" src="${th(img(l))}" data-full="${img(l)}" alt="${esc(l.b+' '+NM(l))}" loading="${warm?'eager':'lazy'}" decoding="sync"></div><h3><span>${esc(l.b)}</span>${esc(NM(l))}</h3><div class="p"><b>${l.from?T('від '):''}${fmt(l.c)} ₴</b>${l.o?`<s>${fmt(l.o)} ₴</s><i>−${d}%</i><em>${T('Економія')} <b>${fmt(l.o-l.c)} ₴</b></em>`:''}</div>${l.sold?`<span class="stamp">${T('Продано')}</span>`:''}</button>`}
 const hay=l=>(l.id+' '+l.b+' '+l.name+' '+NM(l)+' '+T((CATS.find(c=>c[0]==l.cat)||['',''])[1])).toLowerCase();
 /* головна: усі лоти, розбиті заголовками за категоріями; категорії, де менше 4 лотів, зібрані під одним заголовком */
 function shelves(a){const row=(t,x)=>`<div class="shelf"><h2>${t} <i>${x.length}</i></h2></div>${x.map(cardHTML).join('')}`;
