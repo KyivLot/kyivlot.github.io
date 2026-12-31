@@ -312,6 +312,7 @@ html[data-pp=a][data-theme=dark] .card.act .im.m{box-shadow:inset 0 0 0 1px rgba
 .arch .card .im{position:relative}
 .soldnote{border:1px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:10px}
 .soldnote b{color:#b3261e;letter-spacing:.12em;text-transform:uppercase}
+.soldnote.rsv b{color:#c79a3a}.soldnote.rsv .cbtn{padding:14px}.soldnote.rsv small{color:var(--dim);font-size:12.5px;line-height:1.45}
 .soldnote a{border:1px solid var(--ink);padding:13px;text-align:center;font-weight:500}
 /* mobile sticky order bar */
 .mbar{display:none}
@@ -824,8 +825,31 @@ $('grid').addEventListener('click',e=>{const f=e.target.closest('[data-fav]');if
 
 // ---------- product view ----------
 const LOTURL=id=>'https://kyivlot.github.io/#lot-'+id;
+// ---------- reserved lots: leave a contact, it goes to the order bot (same channel as bug reports), Telegram as fallback ----------
+Object.assign(UI,{'Лот зараз у резерві. Залиште контакт, і ми повідомимо, коли він знову з’явиться.':['Лот сейчас в резерве. Оставьте контакт, и мы сообщим, когда он снова появится.','This lot is currently reserved. Leave your contact and we will let you know when it is available again.'],
+ 'Телефон, @нік у Telegram або пошта':['Телефон, @ник в Telegram или почта','Phone, Telegram @username or email'],'Повідомити, коли з’явиться':['Сообщить, когда появится','Notify me when available'],'Повідомити мене':['Сообщить мне','Notify me'],
+ 'Контакт потрібен лише для цього повідомлення.':['Контакт нужен только для этого сообщения.','We use your contact only for this notification.'],'Вкажіть телефон, @нік або пошту.':['Укажите телефон, @ник или почту.','Enter a phone number, @username or email.'],
+ 'Записали!':['Записали!','Got it!'],'Повідомимо Вас, щойно лот з’явиться.':['Сообщим Вам, как только лот появится.','We will let you know as soon as the lot is available.'],
+ 'Не вдалося надіслати. Напишіть нам у Telegram: текст уже заповнено.':['Не удалось отправить. Напишите нам в Telegram: текст уже заполнен.','Could not send. Message us on Telegram: the text is already filled in.'],
+ 'зараз у резерві, тому ми прибрали це з кошика. На сторінці лота можна залишити контакт, і ми повідомимо, коли з’явиться.':['сейчас в резерве, поэтому мы убрали это из корзины. На странице лота можно оставить контакт, и мы сообщим, когда появится.','currently reserved, so we removed it from your cart. You can leave your contact on the lot page and we will let you know when it is available.']});
+let WAIT=[];try{WAIT=JSON.parse(localStorage.getItem('kl-wait')||'[]')}catch(e){}
+let wCt='',wErr={};
+function waitHTML(l){const h=`<div class="soldnote rsv" id="wait"><b>${T('Резерв')}</b>`;
+ if(WAIT.includes(l.id))return h+`<span role="status">✓ ${T('Записали!')} ${T('Повідомимо Вас, щойно лот з’явиться.')}</span></div>`;
+ return h+`<span>${T('Лот зараз у резерві. Залиште контакт, і ми повідомимо, коли він знову з’явиться.')}</span><form class="frm" id="wf" data-w="${l.id}" novalidate><label>${T('Телефон, @нік у Telegram або пошта')}<input name="ct" maxlength="120" value="${esc(wCt)}"></label><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="err" id="werr" role="alert">${wErr[l.id]?T('Не вдалося надіслати. Напишіть нам у Telegram: текст уже заповнено.'):''}</p>${wErr[l.id]?`<a href="${tg(l,'wait')}" target="_blank" rel="noopener">Telegram</a>`:''}<button class="cbtn" type="submit">${T('Повідомити, коли з’явиться')}</button><small>${T('Контакт потрібен лише для цього повідомлення.')}</small></form></div>`}
+const waitOk=v=>/^@?[a-z]\w{4,31}$/i.test(v)||/^(https?:\/\/)?t\.me\/\w{5,32}$/i.test(v)||/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)||(/^[+\d\s()-]+$/.test(v)&&/^\d{10,14}$/.test(v.replace(/\D/g,'')));
+function sendWait(f){const id=+f.dataset.w,l=L.find(x=>x.id==id),i=f.elements.ct,v=i.value.trim(),ok=waitOk(v);wCt=v;i.classList.toggle('bad',!ok);
+ if(!ok){$('werr').textContent=T('Вкажіть телефон, @нік або пошту.');i.focus();return}
+ const b=f.querySelector('[type=submit]');b.disabled=true;b.textContent=T('Надсилаємо…');
+ const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),45000),redo=()=>{if(curL&&curL.id==id&&$('pv').classList.contains('on'))$('spec').innerHTML=specHTML(curL)};
+ fetch(ORDER_API,{method:'POST',signal:ac.signal,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'bug',kind:`ні, це заявка! 🔔 Чекають на лот № ${id}`,text:`Повідомити, коли з’явиться: № ${id} ${l.b} ${l.name}, ${fmt(l.c)} ₴\n${LOTURL(id)}`,contact:v,tech:'мова: '+LANG,website:f.elements.website.value})})
+  .then(r=>r.json()).then(r=>{if(!r.ok||!r.bug)throw 0;delete wErr[id];WAIT.push(id);try{localStorage.setItem('kl-wait',JSON.stringify(WAIT))}catch(e){}redo()}).catch(()=>{wErr[id]=1;redo()}).finally(()=>clearTimeout(tm))}
+$('spec').addEventListener('submit',e=>{if(e.target.id=='wf'){e.preventDefault();sendWait(e.target)}});
+$('spec').addEventListener('input',e=>{if(e.target.form&&e.target.form.id=='wf'&&e.target.name=='ct')wCt=e.target.value});
+$('mbar').addEventListener('click',e=>{if(!e.target.closest('[data-wgo]'))return;e.preventDefault();$('wait').scrollIntoView({block:'center'});const i=$('wf')&&$('wf').elements.ct;i&&i.focus({preventScroll:true})});
 const MSG={order:{uk:(n,p,u)=>`Вітаю! Цікавить лот № ${n} за ${p}. Чи актуальний він?\n${u}`,ru:(n,p,u)=>`Здравствуйте! Интересует лот № ${n} за ${p}. Он актуален?\n${u}`,en:(n,p,u)=>`Hello! I am interested in lot No. ${n} for ${p}. Is it still available?\n${u}`},
  video:{uk:(n,p,u)=>`Вітаю! Чи можете надіслати відео лота № ${n}?\n${u}`,ru:(n,p,u)=>`Здравствуйте! Можете прислать видео лота № ${n}?\n${u}`,en:(n,p,u)=>`Hello! Could you send a video of lot No. ${n}?\n${u}`},
+ wait:{uk:(n,p,u)=>`Вітаю! Повідомте, будь ласка, коли з’явиться лот № ${n} (${p}).\n${u}`,ru:(n,p,u)=>`Здравствуйте! Сообщите, пожалуйста, когда появится лот № ${n} (${p}).\n${u}`,en:(n,p,u)=>`Hello! Please let me know when lot No. ${n} (${p}) is available.\n${u}`},
  similar:{uk:(n,p,u)=>`Вітаю! Лот № ${n} уже продано. Чи є щось схоже?\n${u}`,ru:(n,p,u)=>`Здравствуйте! Лот № ${n} уже продан. Есть что-то похожее?\n${u}`,en:(n,p,u)=>`Hello! Lot No. ${n} is sold. Do you have anything similar?\n${u}`}};
 function tg(l,k){const pr=(l.id==DAY.id?dayPrice:l.c);const n=`${l.id}, ${l.b} ${NM(l)}`;return 'https://t.me/POPURKA?text='+encodeURIComponent(MSG[k][LANG](n,(l.from?T('від '):'')+fmt(pr)+' ₴',LOTURL(l.id)))}
 function passHTML(l){const sp=k=>(l.specs.find(s=>s[0]==k)||[])[1];const kit=sp('Комплектація');
@@ -840,7 +864,7 @@ function specHTML(l){const d=l.o?Math.round((1-l.c/l.o)*100):0;
  <h2><span>${esc(l.b)}</span>${esc(NM(l))}</h2>
  <div class="price"><b>${l.from?T('від '):''}${fmt(l.c)} ₴</b>${l.o?`<s>${fmt(l.o)} ₴</s><i>−${d}%</i><em>${T('Ви економите')} <b>${fmt(l.o-l.c)} ₴</b></em>`:''}</div>
  ${l.id==DAY.id?`<div class="dayrow"><span>${T('Лот дня')}: ${fmt(dayPrice)} ₴ ${T('до 00:00')}</span><span>−${DAYPCT}%</span></div>`:''}
- ${l.sold?`<div class="soldnote"><b>${T('Продано')}</b><span>${T('Цей лот уже продано. Напишіть нам: підберемо схожий або повідомимо, коли такий з’явиться.')}</span><a href="${tg(l,'similar')}" target="_blank" rel="noopener">${T('Запитати схожий')}</a></div>`:`<div class="buy"><a href="#" data-add="${l.id}" class="lotbtn">${inCart(l.id)?'✓ '+T('У кошику: оформити'):T('Додати в кошик')}</a><a href="${tg(l,'order')}" target="_blank" rel="noopener">Telegram</a><a href="${tg(l,'video')}" target="_blank" rel="noopener">${T('Відео лота')}</a><a href="viber://chat?number=%2B380974229585">Viber</a><a href="https://kyivlot.olx.ua/uk/home/" target="_blank" rel="noopener">OLX</a></div>`}
+ ${l.sold?`<div class="soldnote"><b>${T('Продано')}</b><span>${T('Цей лот уже продано. Напишіть нам: підберемо схожий або повідомимо, коли такий з’явиться.')}</span><a href="${tg(l,'similar')}" target="_blank" rel="noopener">${T('Запитати схожий')}</a></div>`:l.st=='reserved'?waitHTML(l):`<div class="buy"><a href="#" data-add="${l.id}" class="lotbtn">${inCart(l.id)?'✓ '+T('У кошику: оформити'):T('Додати в кошик')}</a><a href="${tg(l,'order')}" target="_blank" rel="noopener">Telegram</a><a href="${tg(l,'video')}" target="_blank" rel="noopener">${T('Відео лота')}</a><a href="viber://chat?number=%2B380974229585">Viber</a><a href="https://kyivlot.olx.ua/uk/home/" target="_blank" rel="noopener">OLX</a></div>`}
  <div class="trust"><div><b>${T('Без передоплати')}</b>${T('оплата на пошті')}</div><div><b>${T('Огляд на НП')}</b>${T('перед оплатою')}</div><div><b>${T('Відправка')}</b>${T('в день замовлення')}</div><div><b>${T('Повернення')}</b>${T('протягом 14 днів')}</div></div>
  ${passHTML(l)}
  ${l.desc?`<div class="blk"><h4>${T('Опис')}</h4><p>${esc(DS(l))}</p></div>`:''}
@@ -870,7 +894,7 @@ if(hoverOK){
 $('spec').addEventListener('click',async e=>{const f=e.target.closest('[data-fav]');if(f){toggleFav(+f.dataset.fav);return}
  const s=e.target.closest('[data-share]');if(!s)return;const l=L.find(x=>x.id==+s.dataset.share);const url=LOTURL(l.id),title=`KyivLot · ${l.b} ${NM(l)}`;
  if(navigator.share){try{await navigator.share({title,url})}catch(_){}}else{try{await navigator.clipboard.writeText(url);s.textContent='✓ '+T('Посилання скопійовано');setTimeout(()=>s.textContent='↗ '+T('Поділитися'),1800)}catch(_){prompt('URL',url)}}});
-function fillBar(l){$('mbar').innerHTML=l.sold?`<b>${T('Продано')}</b><a href="${tg(l,'similar')}" target="_blank" rel="noopener">${T('Запитати схожий')}</a>`:`<b>${l.from?T('від '):''}${fmt(l.id==DAY.id?dayPrice:l.c)} ₴</b>${l.o?`<s>${fmt(l.o)} ₴</s>`:''}<a href="#" data-add="${l.id}">${inCart(l.id)?'✓ '+T('Кошик'):T('У кошик')}</a>`}
+function fillBar(l){$('mbar').innerHTML=l.sold?`<b>${T('Продано')}</b><a href="${tg(l,'similar')}" target="_blank" rel="noopener">${T('Запитати схожий')}</a>`:l.st=='reserved'?`<b>${T('Резерв')}</b><a href="#" data-wgo>${T('Повідомити мене')}</a>`:`<b>${l.from?T('від '):''}${fmt(l.id==DAY.id?dayPrice:l.c)} ₴</b>${l.o?`<s>${fmt(l.o)} ₴</s>`:''}<a href="#" data-add="${l.id}">${inCart(l.id)?'✓ '+T('Кошик'):T('У кошик')}</a>`}
 const lotOn=()=>$('pv').classList.contains('on');
 function openLot(id,fromImg){if(lotOn())history.replaceState(history.state,'','#lot-'+id);else history.pushState({cat:snap(),lot:1},'','#lot-'+id);showLot(id,fromImg)}
 function showLot(id,fromImg){const l=L.find(x=>x.id==id);curL=l;
@@ -895,7 +919,9 @@ const q=new URLSearchParams(location.search);root.dataset.pp=q.get('pp')||'a';if
 // ---------- language ----------
 // ---------- cart & checkout ----------
 let ORDER_API='https://script.google.com/macros/s/AKfycbymWbNse1o5w9imCu_d9KBuB0wJ6IGb-VgTw-JOiPOG_YpTLAEYbZfX6SA0Ufovjq-y1A/exec';try{const q=new URLSearchParams(location.search).get('api');if(q&&/^https?:\/\/(localhost|127\.0\.0\.1)[:/]/.test(q))ORDER_API=q}catch(e){} // URL of the order endpoint (bot + email). Empty = order goes via prefilled Telegram message
-var CART=[];try{CART=JSON.parse(localStorage.getItem('kl-cart')||'[]').filter(x=>L.some(l=>l.id==x.id&&!l.sold))}catch(e){}
+/* лот у резерві не можна замовити: прибираємо його і з уже зібраного кошика */
+const isRsv=id=>L.some(l=>l.id==id&&l.st=='reserved');let RSV=[];
+var CART=[];try{CART=JSON.parse(localStorage.getItem('kl-cart')||'[]').filter(x=>L.some(l=>l.id==x.id&&!l.sold));RSV=CART.filter(x=>isRsv(x.id));CART=CART.filter(x=>!isRsv(x.id))}catch(e){}
 let cStep='list',cOrder=null;
 const unitP=l=>l.id==DAY.id?dayPrice:l.c;
 const maxQ=l=>l.q||((l.from||l.st=='bulk')?50:1);
@@ -947,7 +973,7 @@ function glbClose(){if(GLB)GLB.classList.remove('on')}
 addEventListener('keydown',e=>{if(e.key=='Enter'&&e.target.matches&&e.target.matches('span[data-gz]')){e.preventDefault();return glbOpen(e.target.dataset.gz)}if(!GLB||!GLB.classList.contains('on'))return;if(e.key=='Escape'){e.stopImmediatePropagation();e.preventDefault();glbClose()}else if(e.key=='ArrowLeft')glbShow(glbI-1);else if(e.key=='ArrowRight')glbShow(glbI+1)},true);
 document.addEventListener('click',e=>{const z=e.target.closest('[data-gz]');if(!z)return;e.preventDefault();e.stopPropagation();glbOpen(z.dataset.gz)},true);
 function saveCart(){try{localStorage.setItem('kl-cart',JSON.stringify(CART))}catch(e){}const n=CART.reduce((s,x)=>s+x.qty,0)||'';$('cartN').textContent=n;$('cartN2').textContent=n;window.drawHow&&drawHow()}
-function addCart(id){window.KLH&&KLH('c'+id);const l=L.find(x=>x.id==id);if(!l||l.sold)return;if(!inCart(id))CART.push({id,qty:1});saveCart();if(curL&&curL.id==id){$('spec').innerHTML=specHTML(curL);fillBar(curL)}openCart('list')}
+function addCart(id){const l=L.find(x=>x.id==id);if(!l||l.sold||l.st=='reserved')return;window.KLH&&KLH('c'+id);if(!inCart(id))CART.push({id,qty:1});saveCart();if(curL&&curL.id==id){$('spec').innerHTML=specHTML(curL);fillBar(curL)}openCart('list')}
 const cartOn=()=>$('cart').classList.contains('on');
 function openCart(st){if(!cartOn())history.pushState({...history.state,cart:1},'');showCart(st)}
 function showCart(st){if(st)cStep=st;if(cStep=='done'&&!cOrder)cStep='list';drawCart();$('cart').classList.add('on');$('cshade').classList.add('on');$('cart').setAttribute('aria-hidden','false')}
@@ -966,10 +992,11 @@ function drawCart(){const b=$('cBody');
   <a class="cbtn" href="https://t.me/POPURKA?text=${encodeURIComponent(o.text)}" target="_blank" rel="noopener">${T('Надіслати замовлення в Telegram')}</a>
   <a class="cbtn o" href="viber://chat?number=%2B380974229585">Viber</a>
   <p>${o.pay=='card'?T('Реквізити для оплати менеджер надішле після підтвердження наявності. Після оплати надішліть, будь ласка, квитанцію у відповідь.'):T('Оплата при отриманні у відділенні Нової пошти після огляду товару.')}</p></div>`;return}
- if(!CART.length){$('cTitle').textContent=T('Кошик');b.innerHTML=`<p class="cempty">${T('Кошик порожній.')}</p><button class="cbtn o" data-cx>${T('До каталогу')}</button>`;return}
+ const rn=RSV.length?`<p class="binfo">${RSV.map(x=>'№ '+x.id).join(', ')}: ${T('зараз у резерві, тому ми прибрали це з кошика. На сторінці лота можна залишити контакт, і ми повідомимо, коли з’явиться.')}</p>`:'';
+ if(!CART.length){$('cTitle').textContent=T('Кошик');b.innerHTML=rn+`<p class="cempty">${T('Кошик порожній.')}</p><button class="cbtn o" data-cx>${T('До каталогу')}</button>`;return}
  const items=CART.map(x=>{const l=L.find(y=>y.id==x.id);return `<div class="ci"><div class="im"><img src="${img(l)}" alt=""></div><div><h4><span>№ ${l.id} · ${esc(l.b)}</span>${esc(NM(l))}</h4>${maxQ(l)>1?`<div class="qt"><button data-q="-1" data-id="${l.id}" aria-label="−">−</button><b>${x.qty}</b><button data-q="1" data-id="${l.id}" aria-label="+">+</button></div>`:''}<a href="#" class="rm" data-rm="${l.id}">${T('Видалити')}</a></div><div class="pr">${fmt(unitP(l)*x.qty)} ₴</div></div>`}).join('');
  const pp=promoPct();const pin=`<div class="promo"><input id="pcode" placeholder="${T('Промокод')}" value="${esc(PROMO)}" autocomplete="off" autocapitalize="characters"><button type="button" data-promo>${T('Застосувати')}</button></div>${PROMO&&!pp?`<p class="err">${T('Промокод недійсний.')}</p>`:''}`;const tot=`${pp?`<div class="tot sub"><span>${T('Промокод')} ${esc(PROMO)} −${pp}%</span><span>−${fmt(promoOff())} ₴</span></div>`:''}<div class="tot"><span>${T('Разом')}</span><b>${fmt(cartTot())} ₴</b></div>`;
- if(cStep=='list'){$('cTitle').textContent=T('Кошик');b.innerHTML=items+giftMeter()+tot+`<button class="cbtn" data-go>${T('Оформити замовлення')}</button><p class="cempty" style="padding:0;font-size:13px">${T('Без передоплати: оплата при отриманні після огляду, або за реквізитами.')}</p>`;return}
+ if(cStep=='list'){$('cTitle').textContent=T('Кошик');b.innerHTML=rn+items+giftMeter()+tot+`<button class="cbtn" data-go>${T('Оформити замовлення')}</button><p class="cempty" style="padding:0;font-size:13px">${T('Без передоплати: оплата при отриманні після огляду, або за реквізитами.')}</p>`;return}
  $('cTitle').textContent=T('Оформлення');window.KLH&&KLH('f');const pk=BUY.dl=='pick',pc=BUY.pay=='card';
  b.innerHTML=`<form class="frm" id="cf" novalidate>
  <h5>${T('Отримувач')}</h5>
@@ -1114,7 +1141,7 @@ try{const base=location.origin+location.pathname.replace(/[^/]*$/,''),abs=u=>new
  const items=L.map((l,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'Product',name:`${l.b} ${l.name}`,brand:{'@type':'Brand',name:l.b},sku:String(l.id),
   image:abs(img(l)),description:String(l.desc||'').slice(0,500),url:`${base}lot/${l.id}/`,
   offers:{'@type':'Offer',priceCurrency:'UAH',price:String(l.c),itemCondition:'https://schema.org/NewCondition',
-   availability:l.sold?'https://schema.org/SoldOut':'https://schema.org/InStock',url:`${base}lot/${l.id}/`,seller:{'@type':'Organization',name:'KyivLot'}}}}));
+   availability:l.sold?'https://schema.org/SoldOut':l.st=='reserved'?'https://schema.org/OutOfStock':'https://schema.org/InStock',url:`${base}lot/${l.id}/`,seller:{'@type':'Organization',name:'KyivLot'}}}}));
  const ld=[{'@context':'https://schema.org','@type':'OnlineStore',name:'KyivLot',url:base,logo:abs('icon-192.png'),email:'kyivlot@gmail.com',telephone:'+380974229585',
    address:{'@type':'PostalAddress',addressLocality:'Київ',addressCountry:'UA'},hasMerchantReturnPolicy:{'@type':'MerchantReturnPolicy',applicableCountry:'UA',returnPolicyCategory:'https://schema.org/MerchantReturnFiniteReturnWindow',merchantReturnDays:14},sameAs:['https://t.me/kyivlot','https://www.instagram.com/kyivlot/','https://www.tiktok.com/@kyivlot_','https://www.facebook.com/profile.php?id=61597559096167','https://kyivlot.olx.ua/uk/home/','https://shafa.ua/uk/member/user-670640445']},
   {'@context':'https://schema.org','@type':'ItemList',name:'Каталог KyivLot',numberOfItems:items.length,itemListElement:items}];
