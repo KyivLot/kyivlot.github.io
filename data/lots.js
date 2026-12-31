@@ -1761,7 +1761,8 @@ window.KL={
    "en": {
     "name": "Constellation Quartz Two-Tone Rose Gold Diamond Bezel Mother of Pearl Wave Dial",
     "desc": "Women's Omega Constellation quartz watch in two-tone steel and rose gold. Stone-set bezel, mother-of-pearl dial with a wave pattern and stone hour markers. Bracelet with the signature Constellation bars. Full set in the wooden Omega box, as shown."
-   }
+   },
+   "st": "reserved"
   },
   {
    "id": 206,
@@ -2582,7 +2583,8 @@ window.KL={
      "Пильовик"
     ]
    ],
-   "q": 1
+   "q": 1,
+   "st": "reserved"
   },
   {
    "id": 402,
