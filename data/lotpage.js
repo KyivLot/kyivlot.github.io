@@ -28,7 +28,7 @@ function page(l,all){
  const ld=[{'@context':'https://schema.org','@type':'Product',name,brand:{'@type':'Brand',name:l.b},sku:String(l.id),category:CATN[l.cat]||'',
    image:im.map(p=>SITE+p),description:cut(`${l.desc||''} ${MORE[l.id]||''}`,600),url:url(l),
    offers:{'@type':'Offer',priceCurrency:'UAH',price:String(l.c),itemCondition:'https://schema.org/NewCondition',
-    availability:so?'https://schema.org/SoldOut':'https://schema.org/InStock',url:url(l),
+    availability:so?'https://schema.org/SoldOut':l.st==='reserved'?'https://schema.org/OutOfStock':'https://schema.org/InStock',url:url(l),
     shippingDetails:{'@type':'OfferShippingDetails',shippingDestination:{'@type':'DefinedRegion',addressCountry:'UA'}},
     seller:{'@type':'Organization',name:'KyivLot',url:SITE}}},
   {'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
@@ -92,7 +92,7 @@ ${im.length>1?`<div class="th">${im.slice(0,12).map((p,i)=>`<span><img src="/${e
 <h1>${esc(l.name)}</h1>
 <div class="pr"><b>${l.from?'від ':''}${fmt(l.c)} грн</b>${off?`<s>${fmt(l.o)} грн</s><i>−${off}%</i>`:''}</div>
 <div class="stt${so?' sold':''}">${esc(status)}</div>
-<div class="cta"><a class="m" href="/#lot-${l.id}">${so?'Дивитися фото':'Купити на сайті'}</a><a href="${tg}" rel="noopener">Написати в Telegram</a></div>
+<div class="cta"><a class="m" href="/#lot-${l.id}">${so?'Дивитися фото':l.st==='reserved'?'Повідомити, коли з’явиться':'Купити на сайті'}</a><a href="${tg}" rel="noopener">Написати в Telegram</a></div>
 <p>${esc(l.desc||'')}</p>${MORE[l.id]?`<p>${esc(MORE[l.id])}</p>`:''}
 ${specs.length?`<h2>Характеристики</h2><table>${specs.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>`:''}
 <h2>Оплата і доставка</h2>
